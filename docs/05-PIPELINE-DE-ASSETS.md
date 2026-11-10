@@ -60,8 +60,8 @@ sobrevive sem estar na lista de entrada.
 
 | Limite | Valor |
 |---|---|
-| Arquivos em `src/assets/` | **≤ 25** |
-| Peso de `src/assets/` | **≤ 450 KB** |
+| Arquivos em `src/assets/` | **≤ 34** |
+| Peso de `src/assets/` | **≤ 1.200 KB** |
 | Derivadas por original | **3** (imagens) · **1** (SVG) |
 
 Bater o teto é um sinal de que o layout pede imagens demais, não de que o teto
@@ -74,14 +74,26 @@ Toda imagem publicada tem uma linha aqui. Sem linha, não entra no `src/`.
 Derivadas geradas por `tools/build-assets.py` (limpeza destrutiva do destino).
 Originais fora do git, refazíveis com `tools/fetch-originals.py`.
 
-| Arquivo final | Origem | Licença | Onde aparece |
+| Arquivo final | Origem | Procedência | Onde aparece |
 |---|---|---|---|
-| `duto-1957-{420,840}` | *Pantex Plant Building 12-44-1 Air Ducts*, 1957 | domínio público | porta "Instalar", Splitão |
-| `casa-de-maquinas-{420,840}` | *Ventilation ductwork in a mechanical room* | CC BY 2.0 | porta "Manter", Self-contained |
-| `chiller-{520,1040,1600}` | *Chiller*, P199 | domínio público | lista de sistemas, contato (sangria) |
-| `trocador-aberto-{520,1040}` | *Disassembled chiller heat exchanger*, Rsparks3 | CC0 | Fancoil, escada, retrato circular |
-| `controles-1957-{520,1040}` | *Pantex Plant Building 12-44-1 Air Conditioning*, 1957 | domínio público | VRF, Multi Split, escada |
-| `exaustao-cozinha-{520,1040}` | *Kitchen Exhaust Fans* | CC0 | Mini VRF, Split Inverter |
+| `tecnico-casa-maquinas-{420,752}` | `01_Hero_Principal.png` | entrega do cliente, **gerada por IA** | abertura |
+| `tecnico-cobertura-{520,868}` | `02_Institucional_15_Anos.png` | entrega do cliente, **gerada por IA** | A empresa |
+| `porta-instalar-{620,1240}` | `03_Sistema_VRV.png` (recorte largo) | entrega do cliente, **gerada por IA** | porta "Preciso instalar" |
+| `porta-manter-{620,1240}` | `07_Sistema_Chiller.png` (recorte largo) | entrega do cliente, **gerada por IA** | porta "Preciso manter" |
+| `sis-vrv-{520,868}` | `03_Sistema_VRV.png` | entrega do cliente, **gerada por IA** | sistema VRV |
+| `sis-vrf-{520,868}` | `04_Sistema_VRF.png` | entrega do cliente, **gerada por IA** | sistema VRF |
+| `sis-minivrf-{520,868}` | `05_Sistema_Mini_VRF.png` | entrega do cliente, **gerada por IA** | Mini VRF |
+| `sis-self-{520,868}` | `06_Sistema_Self_Contained.png` | entrega do cliente, **gerada por IA** | Self-contained |
+| `sis-chiller-{520,868}` | `07_Sistema_Chiller.png` | entrega do cliente, **gerada por IA** | Chiller |
+| `sis-fancoil-{520,868}` | `08_Sistema_Fancoil.png` | entrega do cliente, **gerada por IA** | Fancoil |
+| `sis-splitao-{520,868}` | `09_Sistema_Splitao.png` | entrega do cliente, **gerada por IA** | Splitão |
+| `sis-split-{520,868}` | `10_Split_Inverter_e_Multi_Split.png` | entrega do cliente, **gerada por IA** | Split Inverter e Multi Split |
+
+Os dez originais em PNG estão na pasta de entrega
+`04 - IMAGENS PARA O SITE/01 - IMAGENS` e são copiados para `assets/`. **Não
+estão no git** (ver `.gitignore`) e **não são refazíveis** por
+`tools/fetch-originals.py`, que só busca acervo público: se `assets/` for
+limpo, é preciso copiar da pasta de entrega de novo.
 
 ### Logos, derivada única
 
@@ -91,7 +103,7 @@ Originais fora do git, refazíveis com `tools/fetch-originals.py`.
 | `parceiro-wolfmann` | `logo_wolfmann_construtora.png`, **entrega de 05/11/2026** | o logotipo que faltava. Arquivado em `Connect-Air/`, junto dos outros |
 | `selo-cft-crt` | `logo_sistema_cft_crt.png` | 320 px, **mantém a cor**: o brasão em escala de cinza descaracteriza |
 
-**15 arquivos, 381 KB.** O script falha o build se passar de 25 arquivos ou 450 KB.
+**31 arquivos, 1.100 KB.** O script falha o build se passar de 34 arquivos ou 1.200 KB.
 
 ### Enxugada de 06/11/2026
 
@@ -120,10 +132,44 @@ O duotone saiu. A foto entra como ela é, com um empurrão discreto de contraste
 > contratual. Quando as fotos do Márcio chegarem, as de acervo saem, abrem
 > ~420 KB e o teto volta para 500.
 
-Todas via Wikimedia Commons, creditadas no rodapé da página. **Nenhuma é
-apresentada como foto da Connect-Air** — mostram o mundo do ofício, não a obra
-do cliente. Saem assim que as fotos reais chegarem (ver
-[`00-DIAGNOSTICO.md`](00-DIAGNOSTICO.md) § 5).
+> **Obsoleto a partir de 09/11/2026.** As fotografias de acervo saíram da
+> página; o que está escrito acima vale como registro do que havia antes. Ver
+> a seção seguinte.
+
+### Troca de 09/11/2026: as dez imagens da entrega
+
+O cliente entregou dez imagens na pasta `04 - IMAGENS PARA O SITE`, com um
+documento de apoio mapeando cada uma a uma seção. **As dez são sintéticas**:
+todas carregam um manifesto C2PA (Content Credentials) assinado pela OpenAI,
+legível com `grep -a -i c2pa` no próprio arquivo. Nenhuma é fotografia, e
+nenhuma retrata obra, equipamento ou equipe da Connect-Air.
+
+A procedência foi apontada antes do uso e o uso foi autorizado por João Victor
+Menin (EBSS Mídia) em 09/11/2026. Três consequências ficaram registradas no
+código:
+
+1. **O rodapé declara o que são.** A linha de crédito do Wikimedia saiu — seria
+   falsa — e no lugar entrou *"Imagens ilustrativas geradas por IA. Não retratam
+   obras, instalações ou equipe da Connect-Air."* É essa frase que impede que o
+   retrato da seção "A empresa" seja lido como o Márcio ou a equipe dele.
+2. **Os textos alternativos não afirmam identidade.** Descrevem a cena
+   ("Técnico em cobertura de edifício, com bateria de condensadoras ao fundo"),
+   nunca a pessoa.
+3. **`assets/credits.json` guarda a nota C2PA** de cada arquivo, com a data e o
+   nome de quem autorizou.
+
+As seis fotografias de acervo saíram junto. O pedido das fotos reais do Márcio
+([`07-PEDIDO-DE-FOTOS.md`](07-PEDIDO-DE-FOTOS.md)) **continua de pé**: imagem
+gerada é melhor do que chapa de 1957 em preto e branco, mas segue não sendo a
+obra dele.
+
+#### Recortes
+
+O CSS corta com `object-fit: cover`. Entregar o quadro 4:3 original faria o
+navegador ampliar a imagem 1,6× no slot 4:5 da seção de sistemas e borrar. Por
+isso o `PLAN` recorta cada imagem **já na proporção do slot** — e o recorte é
+escolhido por imagem, não centralizado: em `05_Sistema_Mini_VRF` o centro cai no
+caixilho da janela e perde tanto a condensadora quanto a recepção.
 
 ### Descartadas na curadoria
 

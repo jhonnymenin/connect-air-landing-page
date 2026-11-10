@@ -209,7 +209,9 @@ a:not([class]) { text-decoration: underline; text-underline-offset: 0.22em; }
 
 @media (max-width: 1060px) {
   .hero__grid { grid-template-columns: 1fr; gap: 36px; }
-  .hero__figure img { aspect-ratio: 16 / 10; }
+  /* a abertura tem uma pessoa: o corte 16/10 cortava a cabeça. Quadrado,
+     ancorado no alto, mantém capacete e rosto dentro do quadro. */
+  .hero__figure img { aspect-ratio: 1 / 1; object-position: 50% 18%; }
 }
 @media (max-width: 760px) {
   .hero h1 { font-size: 10.5vw; max-width: none; }
@@ -310,8 +312,8 @@ a:not([class]) { text-decoration: underline; text-underline-offset: 0.22em; }
    6. A empresa
    =========================================================================== */
 .about { display: grid; grid-template-columns: repeat(12, 1fr); gap: 48px; align-items: center; }
-.about__figure { grid-column: span 5; }
-.about__figure img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.about__figure { grid-column: span 5; margin: 0; }   /* o figure do navegador vem com 40px de cada lado */
+.about__figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .about__body { grid-column: 7 / span 6; }
 .about__body h2 { font-size: var(--s4); }
 .about__body p { margin-top: 22px; color: var(--ink-2); }

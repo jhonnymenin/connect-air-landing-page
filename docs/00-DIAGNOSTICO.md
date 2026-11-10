@@ -358,7 +358,7 @@ prevê no bloco de contato e ainda não está na página.
 
 | Falta | Motivo |
 |---|---|
-| **Fotos da Connect-Air** | Não enviadas. No lugar, 6 fotografias de acervo (Wikimedia, CC0/PD/BY), creditadas no rodapé e **nunca apresentadas como obra do cliente**. Saem no dia em que as reais chegarem. |
+| **Fotos da Connect-Air** | Não enviadas. Desde 09/11/2026 a página usa as **10 imagens geradas por IA** da entrega `04 - IMAGENS PARA O SITE`, declaradas como ilustrativas no rodapé e **nunca apresentadas como obra do cliente**. Saem no dia em que as reais chegarem. |
 | ~~Depoimentos~~ | ✅ **feito**. Três avaliações reais do perfil, com nota 5,0 e as 8 avaliações citadas. Nenhuma foi editada no sentido; as longas viraram recorte contíguo. |
 | **Citação da lei** na faixa de manutenção | A referência não foi confirmada. O texto fala da obrigação sem citar norma — afirmação jurídica sem documento não vai ao ar. |
 | **Autorização das marcas** | Os 5 logos estão na página, como o cliente pediu. **Falta a autorização por escrito** de cada empresa (§ 7). O contrato põe a responsabilidade na Connect-Air, mas a EBSS deve pedir e guardar o aceite. |

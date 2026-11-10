@@ -21,31 +21,39 @@ except ImportError:
 SRC, OUT = "assets", "src/assets/img"
 QUALITY = 46
 
-# Teto próprio de peso das imagens. Subiu de 500 para 560 KB em 06/11/2026, ao
-# trocar o duotone azul pela cor original: cor custa mais bytes que uma rampa de
-# um canal só, e baixar a qualidade até caber nos 500 deixava artefato visível
-# nas fotos coloridas. A página inteira fica em ~665 KB, contra o teto
-# contratual de 1,5 MB. Não é licença para crescer: é o custo declarado de uma
-# decisão de direção. Quando as fotos do Márcio chegarem, as de acervo saem e
-# este teto volta para 500.
-MAX_FILES, MAX_KB = 25, 560
+# Teto próprio de peso das imagens. Subiu em 09/11/2026, quando as dez imagens
+# entregues pelo cliente substituíram as fotografias de acervo: são dez cenas
+# distintas em vez de seis, e oito delas servem a seção de sistemas, onde o
+# navegador baixa UMA por vez (a troca é por JS). O teto abaixo soma o conjunto
+# inteiro no disco, não o peso da página: a página carrega abertura + duas
+# portas + uma foto de sistema + a institucional + os sete logos, bem abaixo do
+# teto contratual de 1,5 MB. Os arquivos ficam em assets/ e NÃO estão no git
+# (ver .gitignore); a procedência de cada um está em assets/credits.json.
+MAX_FILES, MAX_KB = 34, 1200
 
-# origem -> (nome de saída, larguras, recorte opcional (l,t,r,b) em fração)
+# nome de saída -> (arquivo de origem, larguras, recorte opcional (l,t,r,b) em fração)
+# O recorte existe porque o CSS corta no 4/5 com object-fit: cover. Sem ele, o
+# corte automático pega o meio do quadro e perde o assunto.
 PLAN = {
-    # os dois retratos do hero
-    "pantex-plant-building-12-44-1-air.png":
-        ("duto-1957",       [420, 760], None),
-    "ventilation-ductwork-in-a-mechanical-room-of.jpg":
-        ("casa-de-maquinas",[420, 760], (0.0, 0.0, 0.93, 0.83)),  # corta o carimbo de data do canto
-    # os expostos
-    "chiller.jpg":
-        ("chiller",         [520, 1040, 1440], None),   # 1600: sangra a largura toda no contato
-    "disassembled-chiller-heat-exchanger.jpg":
-        ("trocador-aberto", [520, 920], None),
-    "pantex-plant-building-12-44-1-air-2.png":
-        ("controles-1957",  [520, 1040], None),
-    "kitchen-exhaust-fans.jpg":
-        ("exaustao-cozinha",[520, 920], (0.0, 0.40, 1.0, 1.0)),  # fora o céu: a sala é escura
+    # abertura e institucional
+    "tecnico-casa-maquinas": ("01_Hero_Principal.png",        [420, 752], (0.44, 0.00, 0.90, 1.00)),
+    "tecnico-cobertura":     ("02_Institucional_15_Anos.png", [520, 868], (0.08, 0.0, 0.68, 1.0)),
+
+    # as duas portas sob a abertura: recorte largo de duas das cenas de sistema
+    "porta-instalar":        ("03_Sistema_VRV.png",           [620, 1240], (0.0, 0.085, 1.0, 0.915)),
+    "porta-manter":          ("07_Sistema_Chiller.png",        [620, 1240], (0.0, 0.085, 1.0, 0.915)),
+
+    # as nove linhas da seção de sistemas (Split e Multi Split dividem a cena).
+    # Todas saem em 4/5, o formato do slot no desktop: entregar 4/3 faria o
+    # object-fit: cover ampliar a imagem 1,6x e borrar.
+    "sis-vrv":      ("03_Sistema_VRV.png",                  [520, 868], (0.20, 0.0, 0.80, 1.0)),
+    "sis-vrf":      ("04_Sistema_VRF.png",                  [520, 868], (0.20, 0.0, 0.80, 1.0)),
+    "sis-minivrf":  ("05_Sistema_Mini_VRF.png",             [520, 868], (0.00, 0.0, 0.60, 1.0)),
+    "sis-self":     ("06_Sistema_Self_Contained.png",       [520, 868], (0.10, 0.0, 0.70, 1.0)),
+    "sis-chiller":  ("07_Sistema_Chiller.png",              [520, 868], (0.20, 0.0, 0.80, 1.0)),
+    "sis-fancoil":  ("08_Sistema_Fancoil.png",              [520, 868], (0.20, 0.0, 0.80, 1.0)),
+    "sis-splitao":  ("09_Sistema_Splitao.png",              [520, 868], (0.20, 0.0, 0.80, 1.0)),
+    "sis-split":    ("10_Split_Inverter_e_Multi_Split.png", [520, 868], (0.20, 0.0, 0.80, 1.0)),
 }
 
 def treat(im):
@@ -105,7 +113,7 @@ def main():
     os.makedirs(OUT)
 
     total = count = 0
-    for src_name, (stem, widths, crop) in PLAN.items():
+    for stem, (src_name, widths, crop) in PLAN.items():
         path = os.path.join(SRC, src_name)
         if not os.path.exists(path):
             sys.exit(f"original ausente: {path}")

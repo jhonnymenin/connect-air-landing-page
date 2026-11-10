@@ -26,7 +26,7 @@ Landing page institucional de página única para a **Connect-Air Climatização
 │   ├── index.html
 │   └── assets/         # css · js · fonts · img · brand
 ├── tools/              # geração de assets, com teto verificado no build
-└── assets/             # originais das fotos de acervo (fora do git)
+└── assets/             # originais das imagens (fora do git)
 ```
 
 ### Rodar e publicar

@@ -1,6 +1,13 @@
 # 07 · Pedido de fotos — para mandar ao Márcio
 
-Hoje a página usa **6 fotografias de acervo público**, creditadas no rodapé.
+Desde 09/11/2026 a página usa **10 imagens geradas por IA**, entregues pelo
+cliente e declaradas como ilustrativas no rodapé. Elas resolvem a aparência,
+não a prova: **nenhuma mostra uma obra da Connect-Air**, e o retrato da seção
+"A empresa" é uma pessoa que não existe. O pedido abaixo continua valendo —
+e, com o rosto sintético na página, vale mais do que antes.
+
+*(Até 08/11/2026 a página usava 6 fotografias de acervo público, creditadas no
+rodapé. O texto a seguir foi escrito naquele contexto.)*
 Elas mostram o mundo do ofício, nunca a obra da Connect-Air. Funcionam, mas
 qualquer foto real do trabalho dele vale mais que todas as seis juntas.
 
