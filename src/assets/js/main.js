@@ -101,8 +101,22 @@
       if (btn) btn.setAttribute('aria-expanded', String(i === 0));
     });
 
+    /* Rolagem sem solavanco.
+
+       A lista só mantém um painel aberto. Quando o que fecha está ACIMA do que
+       abre, todo o conteúdo sobe de uma vez — e, no celular, o dedo que acabou
+       de tocar no nome do sistema fica em cima do que subiu para aquele ponto:
+       o botão de WhatsApp do painel recém-aberto. O clique sai no lugar errado,
+       e o visitante vai parar na conversa sem ter pedido.
+
+       Guardo onde a linha estava na tela, deixo o layout mudar e devolvo o
+       scroll pela diferença. A linha tocada não se move, e nada troca de lugar
+       debaixo do dedo. O scroll-behavior: smooth da página é desligado durante
+       a correção, senão ela vira uma animação visível. */
     var activate = function (row) {
       if (row.dataset.active === 'true') return;
+
+      var antes = row.getBoundingClientRect().top;
 
       rows.forEach(function (r) {
         var on = r === row;
@@ -112,6 +126,15 @@
         if (p) p.hidden = !on;
         if (b) b.setAttribute('aria-expanded', String(on));
       });
+
+      var desvio = row.getBoundingClientRect().top - antes;
+      if (desvio) {
+        var raiz = document.documentElement;
+        var guardado = raiz.style.scrollBehavior;
+        raiz.style.scrollBehavior = 'auto';
+        window.scrollBy(0, desvio);
+        raiz.style.scrollBehavior = guardado;
+      }
 
       var stem = row.dataset.photo;
       var w = (row.dataset.w || '').split(',');

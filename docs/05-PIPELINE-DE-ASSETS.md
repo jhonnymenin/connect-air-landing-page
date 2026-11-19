@@ -148,10 +148,13 @@ A procedência foi apontada antes do uso e o uso foi autorizado por João Victor
 Menin (EBSS Mídia) em 09/11/2026. Três consequências ficaram registradas no
 código:
 
-1. **O rodapé declara o que são.** A linha de crédito do Wikimedia saiu — seria
-   falsa — e no lugar entrou *"Imagens ilustrativas geradas por IA. Não retratam
-   obras, instalações ou equipe da Connect-Air."* É essa frase que impede que o
-   retrato da seção "A empresa" seja lido como o Márcio ou a equipe dele.
+1. **O rodapé não credita mais o Wikimedia** — seria falso. Entre 09/11 e
+   19/11/2026 havia no lugar a frase *"Imagens ilustrativas geradas por IA. Não
+   retratam obras, instalações ou equipe da Connect-Air."* **O cliente pediu a
+   remoção em 19/11/2026 e ela saiu.** O rodapé hoje não diz nada sobre a
+   origem das imagens: nada na página avisa o visitante de que o retrato da
+   seção "A empresa" é uma pessoa que não existe. A decisão é do cliente e está
+   registrada aqui para que ninguém a tome por descuido.
 2. **Os textos alternativos não afirmam identidade.** Descrevem a cena
    ("Técnico em cobertura de edifício, com bateria de condensadoras ao fundo"),
    nunca a pessoa.
