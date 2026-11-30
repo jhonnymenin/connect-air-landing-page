@@ -333,8 +333,9 @@ Hoje os 9 tópicos estão na página:
 | 8 · Por que escolher | os 7 motivos, literais |
 | 9 · Entre em Contato | campo azul de contato |
 | Avaliações do Google | cartão com link para o perfil |
+| Obras realizadas *(30/11)* | seção *Obras que já entregamos*: duas obras, nove fotografias reais |
 
-Mais: 9 botões de WhatsApp com mensagem e `id` próprios, barra fixa com marcação
+Mais: 7 botões de WhatsApp com mensagem e `id` próprios (mais um por sistema), barra fixa com marcação
 da seção atual, Schema.org de empresa local, **130 KB acima da dobra** e
 **0 FAIL** nos dois detectores em 1440, 768 e 390 px.
 

@@ -436,7 +436,80 @@ a:not([class]) { text-decoration: underline; text-underline-offset: 0.22em; }
 }
 
 /* ===========================================================================
-   9. Contato
+   9. Obras realizadas
+   =========================================================================== */
+/* As fotografias vieram do celular do cliente em tres formatos diferentes
+   (9/16 com tarja de story, 3/4 e 4/3). Em vez de forcar todas no mesmo
+   ladrilho, cada uma entra no formato que lhe serve: a fachada antes e depois
+   ocupa um par deitado, as cenas verticais ficam em pe lado a lado, e a foto
+   larga do subsolo vira faixa. O recorte de cada arquivo ja sai do pipeline
+   no formato EXATO do slot, entao o object-fit aqui nao amplia nada. */
+/* o que separa uma obra da seguinte e o espaco, nao um fio: o h3 com o
+   endereco em versal ja marca onde a proxima comeca */
+.work + .work { margin-top: 104px; }
+
+.work__head {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 4px 18px; margin-bottom: 30px;
+}
+.work__head h3 { font-size: var(--s3); line-height: 1.15; }
+/* o endereco em caixa alta espacada virava rotulo de template; em caixa
+   normal, no tamanho do texto, ele le como o que e: onde fica a obra */
+.work__head p { font-size: var(--s2); color: var(--ink-soft); }
+
+.work__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.work__row  { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 28px; }
+
+/* o figure do navegador vem com 40px de margem de cada lado */
+.work__fig { margin: 0; }
+.work__img {
+  display: block; width: 100%; object-fit: cover;
+  background: var(--paper-2);
+}
+.work__img--wide { aspect-ratio: 3 / 2; }
+.work__img--tall { aspect-ratio: 3 / 4; }
+.work__img--band { aspect-ratio: 16 / 9; }
+
+/* A foto do subsolo e o unico original largo do lote, e ele tem 900px de
+   largura: esticada na wrap inteira (1216px) seria ampliacao de 1,35x. Entao
+   ela ocupa 8 das 12 colunas, cabendo nos 900px nativos, e a legenda vai para
+   a coluna que sobra, assentada na base da foto. */
+.work__fig--band {
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px;
+  align-items: end;
+}
+.work__fig--band .work__img { grid-column: span 8; }
+.work__fig--band figcaption { grid-column: span 4; margin-top: 0; }
+
+.work__fig figcaption {
+  margin-top: 14px; font-size: var(--s1); line-height: 1.55; color: var(--ink-2);
+}
+.work__fig figcaption b { color: var(--ink); font-weight: 650; }
+
+.work__act { margin-top: 56px; }
+
+@media (max-width: 1060px) {
+  .work__pair, .work__row { gap: 20px; }
+  .work__row { margin-top: 20px; }
+}
+/* A fileira de tres cai para uma coluna cedo, em 900px: a 190px de largura a
+   foto de obra vira miniatura e deixa de provar o que veio provar. O par
+   antes/depois aguenta mais tempo lado a lado, porque so faz sentido comparado. */
+@media (max-width: 900px) {
+  .work__row { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
+  .work__img--tall { aspect-ratio: 4 / 5; }
+  /* a coluna da legenda ficaria com 215px: a faixa volta a ser faixa inteira */
+  .work__fig--band { grid-template-columns: 1fr; gap: 0; }
+  .work__fig--band .work__img, .work__fig--band figcaption { grid-column: 1; }
+  .work__fig--band figcaption { margin-top: 14px; }
+}
+@media (max-width: 760px) {
+  .work__pair { grid-template-columns: 1fr; gap: 24px; }
+  .work + .work { margin-top: 64px; }
+}
+
+/* ===========================================================================
+   10. Contato
    =========================================================================== */
 .contact { display: grid; grid-template-columns: repeat(12, 1fr); gap: 56px; align-items: start; }
 .contact__body { grid-column: 1 / span 5; }

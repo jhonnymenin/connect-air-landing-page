@@ -60,8 +60,8 @@ sobrevive sem estar na lista de entrada.
 
 | Limite | Valor |
 |---|---|
-| Arquivos em `src/assets/` | **≤ 34** |
-| Peso de `src/assets/` | **≤ 1.200 KB** |
+| Arquivos em `src/assets/` | **≤ 50** |
+| Peso de `src/assets/` | **≤ 1.700 KB** |
 | Derivadas por original | **3** (imagens) · **1** (SVG) |
 
 Bater o teto é um sinal de que o layout pede imagens demais, não de que o teto
@@ -103,7 +103,42 @@ limpo, é preciso copiar da pasta de entrega de novo.
 | `parceiro-wolfmann` | `logo_wolfmann_construtora.png`, **entrega de 05/11/2026** | o logotipo que faltava. Arquivado em `Connect-Air/`, junto dos outros |
 | `selo-cft-crt` | `logo_sistema_cft_crt.png` | 320 px, **mantém a cor**: o brasão em escala de cinza descaracteriza |
 
-**31 arquivos, 1.100 KB.** O script falha o build se passar de 34 arquivos ou 1.200 KB.
+### Obras realizadas, fotografia de verdade (30/11/2026)
+
+Nove fotografias das próprias obras da Connect-Air, da pasta de entrega
+`Serviços anteriormente realizados`. **Não são geradas por IA** — são JPEG de
+WhatsApp tirados em obra, sem manifesto C2PA, sem EXIF de orientação e sem GPS.
+
+| Arquivo final | Origem | Recorte | Onde aparece |
+|---|---|---|---|
+| `obra-jtc-fachada-durante-{620,1200}` | `obra_jtc_fachada_durante.jpg` | 3:2 | JTC, "Durante" |
+| `obra-jtc-fachada-entregue-{620,1200}` | `obra_jtc_fachada_entregue.jpg` | 3:2 | JTC, "Depois" |
+| `obra-jtc-equipe-{420,840}` | `obra_jtc_equipe.jpg` | 3:4 | JTC, equipe no forro |
+| `obra-jtc-fancoil-{420,840}` | `obra_jtc_fancoil.jpg` | 3:4 | JTC, fancoil içado |
+| `obra-jtc-entregue-{420,840}` | `obra_jtc_entregue.jpg` | 3:4 | JTC, escritório pronto |
+| `obra-banco-garagem-{450,900}` | `obra_banco_garagem.jpg` | 16:9 | Agência, faixa do subsolo |
+| `obra-banco-condensadoras-{420,840}` | `obra_banco_condensadoras.jpg` | 3:4 | Agência, unidades chegando |
+| `obra-banco-casa-maquinas-{420,840}` | `obra_banco_casa_maquinas.jpg` | 3:4 | Agência, casa de máquinas |
+| `obra-banco-quadro-{420,840}` | `obra_banco_quadro.jpg` | 3:4 | Agência, quadro energizado |
+
+Três decisões ficaram registradas:
+
+1. **A agência bancária não é nomeada.** A pasta diz qual banco é; a página diz
+   só "Agência bancária, Av. Pires do Rio, São Paulo". Nomear um cliente que
+   não está entre os seis logos autorizados depende de autorização escrita dele.
+   A JTC, que já é logo publicado, é nomeada.
+2. **Uma foto foi descartada por rosto de terceiro.** O salão cheio da JTC
+   mostra funcionários identificáveis em primeiro plano. Ficou de fora.
+3. **Três formatos de origem, três recortes.** As fotos vieram em 9:16 (uma
+   delas com tarja de story, conteúdo real entre y 462 e 1137 de 1600), 3:4 e
+   4:3. Cada recorte do `PLAN` leva o arquivo à proporção **exata** do slot,
+   e as larguras foram escolhidas para que nenhuma imagem seja ampliada:
+   medido no navegador, a maior escala de renderização é **1,00**.
+
+**49 arquivos, 1.462 KB.** O script falha o build se passar de 50 arquivos ou
+1.700 KB. A página inteira, rolada de ponta a ponta a 1440px, transfere
+**457 KB** (334 KB de imagem em 22 arquivos) — contra 1,5 MB de teto contratual.
+A seção de obras custa 128 KB disso em tela comum e 272 KB em tela densa.
 
 ### Enxugada de 06/11/2026
 
@@ -165,6 +200,12 @@ As seis fotografias de acervo saíram junto. O pedido das fotos reais do Márcio
 ([`07-PEDIDO-DE-FOTOS.md`](07-PEDIDO-DE-FOTOS.md)) **continua de pé**: imagem
 gerada é melhor do que chapa de 1957 em preto e branco, mas segue não sendo a
 obra dele.
+
+> **Parcialmente atendido em 30/11/2026.** Chegaram nove fotografias de obra de
+> verdade, e elas ganharam seção própria ("Obras que já entregamos"). As dez
+> imagens de IA continuam onde estavam — abertura, portas, sistemas e
+> institucional —, porque nenhuma das nove cobre esses papeis. Ver a seção
+> "Obras realizadas, fotografia de verdade" acima.
 
 #### Recortes
 

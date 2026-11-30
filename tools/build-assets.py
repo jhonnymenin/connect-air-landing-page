@@ -29,7 +29,7 @@ QUALITY = 46
 # portas + uma foto de sistema + a institucional + os sete logos, bem abaixo do
 # teto contratual de 1,5 MB. Os arquivos ficam em assets/ e NÃO estão no git
 # (ver .gitignore); a procedência de cada um está em assets/credits.json.
-MAX_FILES, MAX_KB = 34, 1200
+MAX_FILES, MAX_KB = 50, 1700
 
 # nome de saída -> (arquivo de origem, larguras, recorte opcional (l,t,r,b) em fração)
 # O recorte existe porque o CSS corta no 4/5 com object-fit: cover. Sem ele, o
@@ -54,6 +54,27 @@ PLAN = {
     "sis-fancoil":  ("08_Sistema_Fancoil.png",              [520, 868], (0.20, 0.0, 0.80, 1.0)),
     "sis-splitao":  ("09_Sistema_Splitao.png",              [520, 868], (0.20, 0.0, 0.80, 1.0)),
     "sis-split":    ("10_Split_Inverter_e_Multi_Split.png", [520, 868], (0.20, 0.0, 0.80, 1.0)),
+
+    # Obras realizadas (30/11/2026). Fotografias de celular das proprias obras
+    # da Connect-Air, entregues pelo cliente na pasta "Servicos anteriormente
+    # realizados". Chegaram em tres formatos diferentes (9/16, 3/4 e 4/3) e uma
+    # delas veio com tarjas de story: cada recorte abaixo leva a imagem ao
+    # formato EXATO do slot no CSS, para o object-fit nao ampliar nada.
+    #   3/2  -> o par antes/depois da fachada
+    #   3/4  -> os ladrilhos altos
+    #   16/9 -> a faixa larga da garagem
+    "obra-jtc-fachada-durante":  ("obra_jtc_fachada_durante.jpg",  [620, 1200], (0.0, 0.02, 1.0, 0.906)),
+    "obra-jtc-fachada-entregue": ("obra_jtc_fachada_entregue.jpg", [620, 1200], (0.0, 0.0,  1.0, 0.886)),
+    "obra-jtc-equipe":           ("obra_jtc_equipe.jpg",           [420, 840],  (0.0, 0.0,  0.9967, 1.0)),
+    "obra-jtc-fancoil":          ("obra_jtc_fancoil.jpg",          [420, 840],  (0.0, 0.0,  0.9967, 1.0)),
+    "obra-jtc-entregue":         ("obra_jtc_entregue.jpg",         [420, 840],  (0.0, 0.12, 1.0, 0.87)),
+    # a foto da garagem veio como story 9/16 com tarja em cima e embaixo: o
+    # conteudo real ocupa y 462..1137 de 1600. O recorte abaixo fica dentro
+    # dessa faixa e entrega 16/9 limpo, sem tarja.
+    "obra-banco-garagem":        ("obra_banco_garagem.jpg",        [450, 900], (0.0, 0.3125, 1.0, 0.629)),
+    "obra-banco-condensadoras":  ("obra_banco_condensadoras.jpg",  [420, 840],  None),
+    "obra-banco-casa-maquinas":  ("obra_banco_casa_maquinas.jpg",  [420, 840],  None),
+    "obra-banco-quadro":         ("obra_banco_quadro.jpg",         [420, 840],  (0.42, 0.0, 0.9825, 1.0)),
 }
 
 def treat(im):
