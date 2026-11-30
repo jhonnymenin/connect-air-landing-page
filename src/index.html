@@ -65,6 +65,7 @@
   <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5H16.7V4.6c-.3-.04-1.3-.13-2.4-.13-2.4 0-4 1.45-4 4.11v2.32H7.6V14h2.7v8h3.2Z"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.75-1.75C18.3 5 12 5 12 5s-6.3 0-7.85.45A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.75 1.75C5.7 19 12 19 12 19s6.3 0 7.85-.45a2.5 2.5 0 0 0 1.75-1.75A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.1V8.9l5.2 3.1-5.2 3.1Z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9.3 19.4 7.9 18l6-6-6-6 1.4-1.4L16.7 12l-7.4 7.4Z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 17.3-6.2 3.6 1.7-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.5 4.7 1.7 7L12 17.3Z"/></symbol>
 </svg>
 
@@ -544,62 +545,78 @@
         <header class="work__head">
           <h3>JTC Distribuidora</h3>
           <p>Barra Funda, São Paulo</p>
+          <div class="rail__nav" hidden>
+            <button type="button" class="rail__btn" data-dir="-1"
+                    aria-label="Ver as fotos anteriores da JTC">
+              <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+            </button>
+            <button type="button" class="rail__btn rail__btn--next" data-dir="1"
+                    aria-label="Ver as próximas fotos da JTC">
+              <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+            </button>
+          </div>
         </header>
 
-        <div class="work__pair">
-          <figure class="work__fig">
-            <img class="work__img work__img--wide"
-                 src="assets/img/obra-jtc-fachada-durante-620.webp"
-                 srcset="assets/img/obra-jtc-fachada-durante-620.webp 620w, assets/img/obra-jtc-fachada-durante-1200.webp 1200w"
-                 sizes="(max-width: 760px) 92vw, (max-width: 1344px) 44vw, 600px"
-                 width="1200" height="800"
-                 alt="Fachada da JTC Distribuidora durante a obra, com as primeiras condensadoras fixadas na parede e andaime montado ao lado"
-                 loading="lazy" decoding="async">
-            <figcaption><b>Durante.</b> As primeiras condensadoras na fachada.</figcaption>
-          </figure>
-          <figure class="work__fig">
-            <img class="work__img work__img--wide"
-                 src="assets/img/obra-jtc-fachada-entregue-620.webp"
-                 srcset="assets/img/obra-jtc-fachada-entregue-620.webp 620w, assets/img/obra-jtc-fachada-entregue-1200.webp 1200w"
-                 sizes="(max-width: 760px) 92vw, (max-width: 1344px) 44vw, 600px"
-                 width="1200" height="800"
-                 alt="A mesma fachada com a bateria de condensadoras completa, todas alinhadas na mesma altura"
-                 loading="lazy" decoding="async">
-            <figcaption><b>Depois.</b> A bateria completa, no mesmo alinhamento.</figcaption>
-          </figure>
-        </div>
+        <!-- Tira horizontal com snap: cada foto entra na proporcao em que foi
+             feita, com a MESMA altura. A rolagem e nativa (dedo, trackpad,
+             teclado); as setas sao enfeite que o JS liga quando ha o que
+             rolar. Sem script, a tira continua rolando. -->
+        <div class="rail work__rail" tabindex="0" role="group"
+             aria-label="Fotos da obra: JTC Distribuidora">
+        <figure class="rail__item rail__item--wide">
+          <img class="rail__img"
+               src="assets/img/obra-jtc-fachada-durante-620.webp"
+               srcset="assets/img/obra-jtc-fachada-durante-620.webp 620w, assets/img/obra-jtc-fachada-durante-1200.webp 1200w"
+               sizes="(max-width: 900px) 420px, 588px"
+               width="1200" height="800"
+               alt="Fachada da JTC Distribuidora durante a obra, com as primeiras condensadoras fixadas na parede e andaime montado ao lado"
+               loading="lazy" decoding="async">
+          <figcaption><b>Durante.</b> As primeiras condensadoras na fachada.</figcaption>
+        </figure>
 
-        <div class="work__row">
-          <figure class="work__fig">
-            <img class="work__img work__img--tall"
-                 src="assets/img/obra-jtc-equipe-420.webp"
-                 srcset="assets/img/obra-jtc-equipe-420.webp 420w, assets/img/obra-jtc-equipe-840.webp 840w"
-                 sizes="(max-width: 900px) 92vw, (max-width: 1344px) 27vw, 390px"
-                 width="840" height="1120"
-                 alt="Técnico da Connect-Air, de uniforme, instalando um difusor no forro sobre uma escada"
-                 loading="lazy" decoding="async">
-            <figcaption>Difusores instalados no forro pela equipe da Connect-Air.</figcaption>
-          </figure>
-          <figure class="work__fig">
-            <img class="work__img work__img--tall"
-                 src="assets/img/obra-jtc-fancoil-420.webp"
-                 srcset="assets/img/obra-jtc-fancoil-420.webp 420w, assets/img/obra-jtc-fancoil-840.webp 840w"
-                 sizes="(max-width: 900px) 92vw, (max-width: 1344px) 27vw, 390px"
-                 width="840" height="1120"
-                 alt="Fancoil ainda embalado, içado e fixado na estrutura metálica do teto"
-                 loading="lazy" decoding="async">
-            <figcaption>Fancoil içado e fixado na estrutura metálica.</figcaption>
-          </figure>
-          <figure class="work__fig">
-            <img class="work__img work__img--tall"
-                 src="assets/img/obra-jtc-entregue-420.webp"
-                 srcset="assets/img/obra-jtc-entregue-420.webp 420w, assets/img/obra-jtc-entregue-840.webp 840w"
-                 sizes="(max-width: 900px) 92vw, (max-width: 1344px) 27vw, 390px"
-                 width="840" height="1120"
-                 alt="Corredor do escritório acabado, com evaporadora split na parede e iluminação linear no teto"
-                 loading="lazy" decoding="async">
-            <figcaption>O escritório em funcionamento, com as evaporadoras no lugar.</figcaption>
-          </figure>
+        <figure class="rail__item rail__item--wide">
+          <img class="rail__img"
+               src="assets/img/obra-jtc-fachada-entregue-620.webp"
+               srcset="assets/img/obra-jtc-fachada-entregue-620.webp 620w, assets/img/obra-jtc-fachada-entregue-1200.webp 1200w"
+               sizes="(max-width: 900px) 420px, 588px"
+               width="1200" height="800"
+               alt="A mesma fachada com a bateria de condensadoras completa, todas alinhadas na mesma altura"
+               loading="lazy" decoding="async">
+          <figcaption><b>Depois.</b> A bateria completa, no mesmo alinhamento.</figcaption>
+        </figure>
+
+        <figure class="rail__item rail__item--tall">
+          <img class="rail__img"
+               src="assets/img/obra-jtc-equipe-420.webp"
+               srcset="assets/img/obra-jtc-equipe-420.webp 420w, assets/img/obra-jtc-equipe-840.webp 840w"
+               sizes="(max-width: 900px) 420px, 294px"
+               width="840" height="1120"
+               alt="Técnico da Connect-Air, de uniforme, instalando um difusor no forro sobre uma escada"
+               loading="lazy" decoding="async">
+          <figcaption>Difusores instalados no forro pela equipe da Connect-Air.</figcaption>
+        </figure>
+
+        <figure class="rail__item rail__item--tall">
+          <img class="rail__img"
+               src="assets/img/obra-jtc-fancoil-420.webp"
+               srcset="assets/img/obra-jtc-fancoil-420.webp 420w, assets/img/obra-jtc-fancoil-840.webp 840w"
+               sizes="(max-width: 900px) 420px, 294px"
+               width="840" height="1120"
+               alt="Fancoil ainda embalado, içado e fixado na estrutura metálica do teto"
+               loading="lazy" decoding="async">
+          <figcaption>Fancoil içado e fixado na estrutura metálica.</figcaption>
+        </figure>
+
+        <figure class="rail__item rail__item--tall">
+          <img class="rail__img"
+               src="assets/img/obra-jtc-entregue-420.webp"
+               srcset="assets/img/obra-jtc-entregue-420.webp 420w, assets/img/obra-jtc-entregue-840.webp 840w"
+               sizes="(max-width: 900px) 420px, 294px"
+               width="840" height="1120"
+               alt="Corredor do escritório acabado, com evaporadora split na parede e iluminação linear no teto"
+               loading="lazy" decoding="async">
+          <figcaption>O escritório em funcionamento, com as evaporadoras no lugar.</figcaption>
+        </figure>
         </div>
       </article>
 
@@ -607,51 +624,67 @@
         <header class="work__head">
           <h3>Agência bancária</h3>
           <p>Av. Pires do Rio, São Paulo</p>
+          <div class="rail__nav" hidden>
+            <button type="button" class="rail__btn" data-dir="-1"
+                    aria-label="Ver as fotos anteriores da agência">
+              <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+            </button>
+            <button type="button" class="rail__btn rail__btn--next" data-dir="1"
+                    aria-label="Ver as próximas fotos da agência">
+              <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+            </button>
+          </div>
         </header>
 
-        <figure class="work__fig work__fig--band">
-          <img class="work__img work__img--band"
+        <!-- Tira horizontal com snap: cada foto entra na proporcao em que foi
+             feita, com a MESMA altura. A rolagem e nativa (dedo, trackpad,
+             teclado); as setas sao enfeite que o JS liga quando ha o que
+             rolar. Sem script, a tira continua rolando. -->
+        <div class="rail work__rail" tabindex="0" role="group"
+             aria-label="Fotos da obra: Agência bancária">
+        <figure class="rail__item rail__item--band">
+          <img class="rail__img"
                src="assets/img/obra-banco-garagem-450.webp"
                srcset="assets/img/obra-banco-garagem-450.webp 450w, assets/img/obra-banco-garagem-900.webp 900w"
-               sizes="(max-width: 900px) 94vw, (max-width: 1344px) 60vw, 805px"
+               sizes="(max-width: 900px) 420px, 697px"
                width="900" height="506"
                alt="Subsolo da agência com rede de dutos e tubulação no teto e duas unidades self contained fixadas na parede"
                loading="lazy" decoding="async">
-          <figcaption>A rede de dutos e a tubulação no subsolo, com as duas self
-            contained já fixadas na parede.</figcaption>
+          <figcaption>A rede de dutos e a tubulação no subsolo, com as duas self contained já fixadas na parede.</figcaption>
         </figure>
 
-        <div class="work__row">
-          <figure class="work__fig">
-            <img class="work__img work__img--tall"
-                 src="assets/img/obra-banco-condensadoras-420.webp"
-                 srcset="assets/img/obra-banco-condensadoras-420.webp 420w, assets/img/obra-banco-condensadoras-840.webp 840w"
-                 sizes="(max-width: 900px) 92vw, (max-width: 1344px) 27vw, 390px"
-                 width="840" height="1120"
-                 alt="Duas unidades ainda com a embalagem de fábrica, posicionadas na casa de máquinas, com a tubulação de cobre ao lado"
-                 loading="lazy" decoding="async">
-            <figcaption>As unidades chegando à casa de máquinas, antes da montagem.</figcaption>
-          </figure>
-          <figure class="work__fig">
-            <img class="work__img work__img--tall"
-                 src="assets/img/obra-banco-casa-maquinas-420.webp"
-                 srcset="assets/img/obra-banco-casa-maquinas-420.webp 420w, assets/img/obra-banco-casa-maquinas-840.webp 840w"
-                 sizes="(max-width: 900px) 92vw, (max-width: 1344px) 27vw, 390px"
-                 width="840" height="1120"
-                 alt="Casa de máquinas acabada, com a unidade instalada, o filtro ao lado e o piso pintado e demarcado"
-                 loading="lazy" decoding="async">
-            <figcaption>A casa de máquinas acabada, com filtro e piso demarcado.</figcaption>
-          </figure>
-          <figure class="work__fig">
-            <img class="work__img work__img--tall"
-                 src="assets/img/obra-banco-quadro-420.webp"
-                 srcset="assets/img/obra-banco-quadro-420.webp 420w, assets/img/obra-banco-quadro-840.webp 840w"
-                 sizes="(max-width: 900px) 92vw, (max-width: 1344px) 27vw, 390px"
-                 width="840" height="1120"
-                 alt="Quadro elétrico energizado na sala acabada, com extintor de incêndio ao lado"
-                 loading="lazy" decoding="async">
-            <figcaption>Quadro energizado e sala entregue.</figcaption>
-          </figure>
+        <figure class="rail__item rail__item--tall">
+          <img class="rail__img"
+               src="assets/img/obra-banco-condensadoras-420.webp"
+               srcset="assets/img/obra-banco-condensadoras-420.webp 420w, assets/img/obra-banco-condensadoras-840.webp 840w"
+               sizes="(max-width: 900px) 420px, 294px"
+               width="840" height="1120"
+               alt="Duas unidades ainda com a embalagem de fábrica, posicionadas na casa de máquinas, com a tubulação de cobre ao lado"
+               loading="lazy" decoding="async">
+          <figcaption>As unidades chegando à casa de máquinas, antes da montagem.</figcaption>
+        </figure>
+
+        <figure class="rail__item rail__item--tall">
+          <img class="rail__img"
+               src="assets/img/obra-banco-casa-maquinas-420.webp"
+               srcset="assets/img/obra-banco-casa-maquinas-420.webp 420w, assets/img/obra-banco-casa-maquinas-840.webp 840w"
+               sizes="(max-width: 900px) 420px, 294px"
+               width="840" height="1120"
+               alt="Casa de máquinas acabada, com a unidade instalada, o filtro ao lado e o piso pintado e demarcado"
+               loading="lazy" decoding="async">
+          <figcaption>A casa de máquinas acabada, com filtro e piso demarcado.</figcaption>
+        </figure>
+
+        <figure class="rail__item rail__item--tall">
+          <img class="rail__img"
+               src="assets/img/obra-banco-quadro-420.webp"
+               srcset="assets/img/obra-banco-quadro-420.webp 420w, assets/img/obra-banco-quadro-840.webp 840w"
+               sizes="(max-width: 900px) 420px, 294px"
+               width="840" height="1120"
+               alt="Quadro elétrico energizado na sala acabada, com extintor de incêndio ao lado"
+               loading="lazy" decoding="async">
+          <figcaption>Quadro energizado e sala entregue.</figcaption>
+        </figure>
         </div>
       </article>
 

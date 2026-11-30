@@ -171,6 +171,47 @@
     }, { threshold: 0.25 }).observe(contact);
   }
 
+  /* --- Obras: as setas da tira -------------------------------------------
+     A tira rola sozinha, pelo navegador. O que o script faz é só acender as
+     setas QUANDO há o que rolar, e apagar a seta do lado em que a tira já
+     chegou ao fim. Se nada disso rodar, a tira continua rolando com o dedo,
+     com o trackpad e com as setas do teclado. */
+  document.querySelectorAll('.rail').forEach(function (rail) {
+    var nav = rail.parentNode.querySelector('.rail__nav');
+    if (!nav) return;
+    var btns = Array.prototype.slice.call(nav.querySelectorAll('.rail__btn'));
+
+    var sobra = function () { return rail.scrollWidth - rail.clientWidth; };
+
+    var pinta = function () {
+      var folga = sobra();
+      nav.hidden = folga < 8;
+      if (nav.hidden) return;
+      var x = rail.scrollLeft;
+      btns.forEach(function (b) {
+        var pra = Number(b.dataset.dir);
+        b.disabled = pra < 0 ? x <= 4 : x >= folga - 4;
+      });
+    };
+
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        /* um passo é quase uma tela de tira: o snap arremata no slide certo */
+        rail.scrollBy({ left: Number(b.dataset.dir) * rail.clientWidth * 0.82,
+                        behavior: quieter ? 'auto' : 'smooth' });
+      });
+    });
+
+    rail.addEventListener('scroll', pinta, { passive: true });
+    window.addEventListener('resize', pinta);
+    /* as fotos entram com loading="lazy": a largura da tira muda quando elas
+       chegam, então o estado das setas é refeito a cada carregamento */
+    rail.querySelectorAll('img').forEach(function (im) {
+      if (!im.complete) im.addEventListener('load', pinta, { once: true });
+    });
+    pinta();
+  });
+
   /* --- Credenciamentos: um nome aceso de cada vez ------------------------ */
   var names = document.querySelectorAll('.creds__name');
   if (names.length && !quieter) {

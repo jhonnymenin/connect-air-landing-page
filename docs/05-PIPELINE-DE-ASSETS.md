@@ -140,6 +140,47 @@ Três decisões ficaram registradas:
 **457 KB** (334 KB de imagem em 22 arquivos) — contra 1,5 MB de teto contratual.
 A seção de obras custa 128 KB disso em tela comum e 272 KB em tela densa.
 
+### A seção virou tira horizontal (30/11/2026, mesmo dia)
+
+O cliente da agência pediu um carrossel. O grid de ladrilhos saiu e as duas
+obras viraram **tiras horizontais com scroll-snap** (`.rail`), sem biblioteca
+e sem slider: a rolagem é a do navegador (dedo, trackpad, Shift+roda, setas
+do teclado) e o JavaScript só acende as setas quando há o que rolar.
+
+A forma resolve o problema dos três formatos sem recorte novo. **A altura é
+única (392px) e a largura vem da proporção da foto**: a deitada mede 588px, a
+vertical 294px e a faixa 697px. Nenhuma passa da largura nativa do arquivo, e
+as duas fotos da fachada — 588 + 588 + vão — cabem inteiras na coluna de
+texto, de modo que o *Durante/Depois* continua aparecendo **comparado**, que
+era a única razão de ele existir.
+
+Abaixo de 900px a altura fixa transformaria a foto vertical numa miniatura de
+195px. Ali a tira troca de regra: **caixa igual para todo slide**, com a foto
+encaixada inteira dentro dela (`object-fit: contain`, não `cover`). A sobra
+fica no degrau de tom do fundo, como moldura, e as legendas de todos os
+slides ficam na mesma linha. Nada é cortado.
+
+Duas decisões de contenção que o navegador cobrou:
+
+1. **A tira não vaza para fora da coluna de texto.** Vazou na primeira versão,
+   e o inspetor acusou `edge-text`: a legenda da foto seguinte ficava rente à
+   borda da tela. Ela termina onde o texto termina; o recorte da foto seguinte,
+   ali, é o que avisa que a sequência continua.
+2. **Até 1060px as setas andam junto do endereço**, não na outra ponta do
+   cabeçalho: com o título curto, o vão virava buraco.
+
+**Medido de novo:** maior escala de renderização **1,00** (1440, 768 e 390); as
+nove fotos custam **106 KB** em tela comum, contra os 128 KB do grid, porque
+os slots encolheram; a página inteira, com as duas tiras roladas até o fim,
+transfere **456 KB**. Quem só desce a página sem tocar nas tiras carrega 99 KB
+dessas fotos.
+
+**Dois WARN novos do inspetor, assumidos:** `side-scroll` e `empty-middle`
+apontam exatamente a tira horizontal. São a feição pedida, com seta, estado
+desabilitado na ponta e foto cortada à direita avisando que há mais. Os 3 FAIL
+que sobram são os de sempre: a manchete de 11 palavras do Márcio, a redação de
+uma avaliação do Google e a ausência de vídeo, vetada em contrato.
+
 ### Enxugada de 06/11/2026
 
 A refatoração de UX tirou a foto que trocava na seção de sistemas e trocou a

@@ -440,72 +440,100 @@ a:not([class]) { text-decoration: underline; text-underline-offset: 0.22em; }
    =========================================================================== */
 /* As fotografias vieram do celular do cliente em tres formatos diferentes
    (9/16 com tarja de story, 3/4 e 4/3). Em vez de forcar todas no mesmo
-   ladrilho, cada uma entra no formato que lhe serve: a fachada antes e depois
-   ocupa um par deitado, as cenas verticais ficam em pe lado a lado, e a foto
-   larga do subsolo vira faixa. O recorte de cada arquivo ja sai do pipeline
-   no formato EXATO do slot, entao o object-fit aqui nao amplia nada. */
-/* o que separa uma obra da seguinte e o espaco, nao um fio: o h3 com o
-   endereco em versal ja marca onde a proxima comeca */
+   ladrilho, ou de esconder as outras atras de um slider, cada obra virou
+   uma TIRA horizontal com snap: altura unica, largura pela proporcao em que a
+   foto foi feita. A deitada e larga, a vertical e estreita, a faixa e a mais
+   larga de todas, e a propria tira denuncia que ha mais foto a direita.
+   A rolagem e do navegador: dedo, trackpad, Shift+roda, setas do teclado.
+   Sem JavaScript isso tudo continua funcionando; o script so acende as setas. */
 .work + .work { margin-top: 104px; }
 
 .work__head {
   display: flex; flex-wrap: wrap; align-items: baseline;
-  gap: 4px 18px; margin-bottom: 30px;
+  gap: 4px 18px; margin-bottom: 26px;
 }
 .work__head h3 { font-size: var(--s3); line-height: 1.15; }
 /* o endereco em caixa alta espacada virava rotulo de template; em caixa
    normal, no tamanho do texto, ele le como o que e: onde fica a obra */
 .work__head p { font-size: var(--s2); color: var(--ink-soft); }
 
-.work__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-.work__row  { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 28px; }
+/* --- A tira --------------------------------------------------------------- */
+.rail {
+  --rail-h: 392px;
+  display: flex; gap: 24px;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* a tira NAO vaza para fora da coluna de texto: se vazasse, a legenda da
+     foto seguinte ficaria cortada rente a borda da tela. Ela termina onde o
+     texto termina, e o recorte da foto seguinte, ali, e o que avisa que a
+     sequencia continua. */
+}
+.rail::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: no-preference) { .rail { scroll-behavior: smooth; } }
 
 /* o figure do navegador vem com 40px de margem de cada lado */
-.work__fig { margin: 0; }
-.work__img {
-  display: block; width: 100%; object-fit: cover;
+.rail__item { flex: none; margin: 0; scroll-snap-align: start; }
+/* 392px de altura: as duas fotos da fachada medem 588px cada e as duas, com o
+   vao, cabem inteiras na wrap: o antes/depois aparece comparado, como deve.
+   As verticais ficam em 294px e a faixa em 697px, todas abaixo da largura
+   nativa do arquivo: o navegador reduz, nunca amplia. */
+.rail__item--wide { width: calc(var(--rail-h) * 3 / 2); }
+.rail__item--tall { width: calc(var(--rail-h) * 3 / 4); }
+.rail__item--band { width: calc(var(--rail-h) * 16 / 9); }
+
+.rail__img {
+  display: block; width: 100%; max-width: none;
+  height: var(--rail-h); object-fit: cover;
   background: var(--paper-2);
 }
-.work__img--wide { aspect-ratio: 3 / 2; }
-.work__img--tall { aspect-ratio: 3 / 4; }
-.work__img--band { aspect-ratio: 16 / 9; }
-
-/* A foto do subsolo e o unico original largo do lote, e ele tem 900px de
-   largura: esticada na wrap inteira (1216px) seria ampliacao de 1,35x. Entao
-   ela ocupa 8 das 12 colunas, cabendo nos 900px nativos, e a legenda vai para
-   a coluna que sobra, assentada na base da foto. */
-.work__fig--band {
-  display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px;
-  align-items: end;
-}
-.work__fig--band .work__img { grid-column: span 8; }
-.work__fig--band figcaption { grid-column: span 4; margin-top: 0; }
-
-.work__fig figcaption {
+.rail__item figcaption {
   margin-top: 14px; font-size: var(--s1); line-height: 1.55; color: var(--ink-2);
 }
-.work__fig figcaption b { color: var(--ink); font-weight: 650; }
+.rail__item figcaption b { color: var(--ink); font-weight: 650; }
+
+/* --- As setas: enfeite, nao a unica forma de andar na tira ---------------- */
+.rail__nav { display: flex; gap: 8px; margin-inline-start: auto; }
+.rail__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0;
+  background: var(--paper-2); color: var(--ink);
+  border: 0; border-radius: var(--radius); cursor: pointer;
+  transition: background var(--t), opacity var(--t);
+}
+.rail__btn:hover { background: #e2eaf7; }
+.rail__btn:disabled { opacity: .35; cursor: default; }
+.rail__btn svg { width: 20px; height: 20px; fill: currentColor; transform: rotate(180deg); }
+.rail__btn--next svg { transform: none; }
 
 .work__act { margin-top: 56px; }
 
-@media (max-width: 1060px) {
-  .work__pair, .work__row { gap: 20px; }
-  .work__row { margin-top: 20px; }
-}
-/* A fileira de tres cai para uma coluna cedo, em 900px: a 190px de largura a
-   foto de obra vira miniatura e deixa de provar o que veio provar. O par
-   antes/depois aguenta mais tempo lado a lado, porque so faz sentido comparado. */
+/* Ate 1060px o titulo da obra e curto demais para empurrar as setas ate a
+   outra ponta: o cabecalho viraria um vao vazio. Elas voltam a andar junto
+   do endereco. */
+@media (max-width: 1060px) { .rail__nav { margin-inline-start: 0; } }
+
+/* Em tela estreita a altura fixa transformaria a foto vertical numa
+   miniatura de 195px. Abaixo de 900px a tira passa a ter largura fixa e
+   altura livre: uma foto por vez, cada uma na sua proporcao. */
 @media (max-width: 900px) {
-  .work__row { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
-  .work__img--tall { aspect-ratio: 4 / 5; }
-  /* a coluna da legenda ficaria com 215px: a faixa volta a ser faixa inteira */
-  .work__fig--band { grid-template-columns: 1fr; gap: 0; }
-  .work__fig--band .work__img, .work__fig--band figcaption { grid-column: 1; }
-  .work__fig--band figcaption { margin-top: 14px; }
+  .rail { gap: 16px; }
+  /* Cada slide tem a MESMA caixa: uma area de imagem de altura fixa e a
+     legenda embaixo. A foto se encaixa inteira dentro da caixa (contain, nao
+     cover): a deitada sobra espaco em cima e embaixo, em branco, como uma
+     foto emoldurada, e nenhuma e cortada. E as legendas de todos os slides
+     ficam na mesma linha, em vez de uma no meio e outra la embaixo. */
+  .rail__item,
+  .rail__item--wide, .rail__item--tall, .rail__item--band {
+    width: min(80vw, 400px);
+    display: grid; grid-template-rows: min(110vw, 480px) auto;
+  }
+  /* o degrau de tom do fundo faz a sobra ler como moldura, nao como buraco */
+  .rail__img { height: 100%; object-fit: contain; background: var(--paper-2); }
 }
 @media (max-width: 760px) {
-  .work__pair { grid-template-columns: 1fr; gap: 24px; }
   .work + .work { margin-top: 64px; }
+  .rail__nav { display: none; }   /* no celular quem manda e o dedo */
 }
 
 /* ===========================================================================
