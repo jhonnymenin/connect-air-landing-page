@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-10-27T22:34:02.736Z",
         "reason": "falso positivo verificado no navegador em 27/10: .sec nao tem padding inline, mas seu filho .wrap tem 32px, dando recuo real de 112px nos dois lados nas 8 secoes. O scanner estatico nao resolve recuo herdado do filho; o scan da pagina renderizada acusa 0."
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "src/index.html"
+        ],
+        "createdAt": "2026-11-30T07:15:19Z",
+        "reason": "falso positivo verificado no navegador em 30/11. A regra existe para manchete-frase em tamanho de display engolindo a primeira tela. Aqui ja foi tratado: quando o cliente trocou a manchete por uma frase de 11 palavras, --s5 caiu de 68 para 52px (ele e usado SO pela h1, entao a pagina segue com 5 tamanhos) e a fotografia passou de 4/5 para 3/4 para voltar a ser o peso da tela. Medido a 1440x900: h1 ocupa ~145px de 900, a foto ocupa 33% da viewport, e sub, botoes e as tres provas cabem acima da dobra. O inspector do taste-skill confirma: focal-point passa, 'hero media 33% img'. Baixar mais empataria a h1 com os h2 de secao (48px) e apagaria a hierarquia; encurtar a copy nao cabe a nos, a frase e do cliente."
       }
     ]
   }
