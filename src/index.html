@@ -374,12 +374,13 @@
     <div class="wrap">
       <div class="about">
         <figure class="about__figure" data-rise>
-          <img src="assets/img/tecnico-cobertura-520.webp"
-               srcset="assets/img/tecnico-cobertura-520.webp 520w, assets/img/tecnico-cobertura-868.webp 868w"
+          <img src="assets/img/marcio-retrato-520.webp"
+               srcset="assets/img/marcio-retrato-520.webp 520w, assets/img/marcio-retrato-868.webp 868w"
                sizes="(max-width: 1060px) 92vw, 38vw"
                width="868" height="1085"
-               alt="Técnico em cobertura de edifício, com bateria de condensadoras ao fundo"
+               alt="Márcio, responsável técnico da Connect-Air, de uniforme, capacete e cinturão de segurança sobre a cobertura de uma obra"
                loading="lazy" decoding="async">
+          <figcaption>Márcio Dias, responsável técnico, em obra.</figcaption>
         </figure>
         <div class="about__body">
           <h2 data-rise>Quinze anos no clima ideal</h2>
@@ -451,6 +452,23 @@
             <span class="creds__name">NR10</span> e
             <span class="creds__name">NR35</span>.
           </p>
+          <p class="creds__norms" data-rise>
+            Atualização técnica em sistemas <strong>Inverter</strong> e
+            <strong>VRF</strong>, acompanhada direto com os fabricantes.
+          </p>
+          <div class="creds__shots" data-rise>
+            <img src="assets/img/treino-placa-320.webp"
+                 srcset="assets/img/treino-placa-320.webp 320w, assets/img/treino-placa-720.webp 720w"
+                 sizes="145px" width="720" height="960"
+                 alt="Placa eletrônica de controle de uma unidade VRF, aberta sobre a bancada durante o treinamento"
+                 loading="lazy" decoding="async">
+            <img src="assets/img/treino-interno-320.webp"
+                 srcset="assets/img/treino-interno-320.webp 320w, assets/img/treino-interno-720.webp 720w"
+                 sizes="145px" width="720" height="960"
+                 alt="Interior de uma condensadora inverter com o compressor, a placa e a tubulação à mostra"
+                 loading="lazy" decoding="async">
+          </div>
+
           <p class="creds__foot" data-rise>
             O número do registro e os comprovantes ficam à disposição de quem pede
             orçamento: é o que a portaria do condomínio e a fiscalização vão querer ver.
@@ -538,7 +556,8 @@
         <h2>Obras que já entregamos</h2>
         <p>Fotografias das próprias obras da Connect-Air, feitas durante e depois
            do serviço. Não são de banco de imagens: é o que foi instalado, onde
-           foi instalado e como o lugar ficou.</p>
+           foi instalado e como o lugar ficou. Abra uma obra para ver as fotos
+           dela.</p>
       </div>
 
       <article class="work" data-rise>
@@ -620,73 +639,689 @@
         </div>
       </article>
 
-      <article class="work" data-rise>
-        <header class="work__head">
-          <h3>Agência bancária</h3>
-          <p>Av. Pires do Rio, São Paulo</p>
-          <div class="rail__nav" hidden>
-            <button type="button" class="rail__btn" data-dir="-1"
-                    aria-label="Ver as fotos anteriores da agência">
-              <svg aria-hidden="true"><use href="#i-chev"></use></svg>
-            </button>
-            <button type="button" class="rail__btn rail__btn--next" data-dir="1"
-                    aria-label="Ver as próximas fotos da agência">
-              <svg aria-hidden="true"><use href="#i-chev"></use></svg>
-            </button>
+      <!-- O indice das outras oito obras. Cada uma e um <details> fechado:
+           o navegador nao baixa imagem que esta em display:none, entao quem
+           so desce a pagina paga as oito capas e mais nada. Abrir uma obra
+           revela a mesma tira da JTC, e so entao as fotos dela chegam. -->
+      <div class="cases" data-rise>
+        <details class="case" name="obras">
+          <summary class="case__face">
+            <img class="case__cover"
+                 src="assets/img/capa-bradesco-320.webp"
+                 srcset="assets/img/capa-bradesco-320.webp 320w, assets/img/capa-bradesco-640.webp 640w"
+                 sizes="(max-width: 760px) 44vw, (max-width: 1060px) 30vw, 280px"
+                 width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="case__name">Bradesco</span>
+            <span class="case__place">Agência bancária</span>
+            <span class="case__hint" data-abrir="Ver as 4 fotos" data-fechar="Fechar"></span>
+          </summary>
+          <div class="case__panel">
+            <div class="rail case__rail" tabindex="0" role="group"
+                 aria-label="Fotos da obra: Bradesco">
+            <figure class="rail__item rail__item--band">
+              <img class="rail__img"
+                   src="assets/img/obra-banco-garagem-450.webp"
+                   srcset="assets/img/obra-banco-garagem-450.webp 450w, assets/img/obra-banco-garagem-900.webp 900w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 697px"
+                   width="900" height="506"
+                   alt="Subsolo da agência com rede de dutos e tubulação no teto e duas unidades self contained fixadas na parede"
+                   loading="lazy" decoding="async">
+              <figcaption>A rede de dutos e a tubulação no subsolo, com as duas self contained já fixadas na parede.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/obra-banco-condensadoras-420.webp"
+                   srcset="assets/img/obra-banco-condensadoras-420.webp 420w, assets/img/obra-banco-condensadoras-840.webp 840w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Duas unidades ainda com a embalagem de fábrica, posicionadas na casa de máquinas, com a tubulação de cobre ao lado"
+                   loading="lazy" decoding="async">
+              <figcaption>As unidades chegando à casa de máquinas, antes da montagem.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/obra-banco-casa-maquinas-420.webp"
+                   srcset="assets/img/obra-banco-casa-maquinas-420.webp 420w, assets/img/obra-banco-casa-maquinas-840.webp 840w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Casa de máquinas acabada, com a unidade instalada, o filtro ao lado e o piso pintado e demarcado"
+                   loading="lazy" decoding="async">
+              <figcaption>A casa de máquinas acabada, com filtro e piso demarcado.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/obra-banco-quadro-420.webp"
+                   srcset="assets/img/obra-banco-quadro-420.webp 420w, assets/img/obra-banco-quadro-840.webp 840w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Quadro elétrico energizado na sala acabada, com extintor de incêndio ao lado"
+                   loading="lazy" decoding="async">
+              <figcaption>Quadro energizado e sala entregue.</figcaption>
+            </figure>
+            </div>
+            <div class="rail__nav case__nav" hidden>
+              <button type="button" class="rail__btn" data-dir="-1"
+                      aria-label="Ver as fotos anteriores da obra Bradesco">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+              <button type="button" class="rail__btn rail__btn--next" data-dir="1"
+                      aria-label="Ver as próximas fotos da obra Bradesco">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+            </div>
           </div>
-        </header>
+        </details>
 
-        <!-- Tira horizontal com snap: cada foto entra na proporcao em que foi
-             feita, com a MESMA altura. A rolagem e nativa (dedo, trackpad,
-             teclado); as setas sao enfeite que o JS liga quando ha o que
-             rolar. Sem script, a tira continua rolando. -->
-        <div class="rail work__rail" tabindex="0" role="group"
-             aria-label="Fotos da obra: Agência bancária">
-        <figure class="rail__item rail__item--band">
-          <img class="rail__img"
-               src="assets/img/obra-banco-garagem-450.webp"
-               srcset="assets/img/obra-banco-garagem-450.webp 450w, assets/img/obra-banco-garagem-900.webp 900w"
-               sizes="(max-width: 900px) 420px, 697px"
-               width="900" height="506"
-               alt="Subsolo da agência com rede de dutos e tubulação no teto e duas unidades self contained fixadas na parede"
-               loading="lazy" decoding="async">
-          <figcaption>A rede de dutos e a tubulação no subsolo, com as duas self contained já fixadas na parede.</figcaption>
-        </figure>
+        <details class="case" name="obras">
+          <summary class="case__face">
+            <img class="case__cover"
+                 src="assets/img/capa-fatec-320.webp"
+                 srcset="assets/img/capa-fatec-320.webp 320w, assets/img/capa-fatec-640.webp 640w"
+                 sizes="(max-width: 760px) 44vw, (max-width: 1060px) 30vw, 280px"
+                 width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="case__name">Fatec</span>
+            <span class="case__place">Faculdade de Tecnologia do Estado de São Paulo</span>
+            <span class="case__hint" data-abrir="Ver as 3 fotos" data-fechar="Fechar"></span>
+          </summary>
+          <div class="case__panel">
+            <div class="rail case__rail" tabindex="0" role="group"
+                 aria-label="Fotos da obra: Fatec">
+            <figure class="rail__item rail__item--h43">
+              <img class="rail__img"
+                   src="assets/img/g-fatec-1-540.webp"
+                   srcset="assets/img/g-fatec-1-540.webp 540w, assets/img/g-fatec-1-1120.webp 1120w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 523px"
+                   width="1120" height="840"
+                   alt="Prédio de quatro andares ainda em estrutura, com as alvenarias levantadas e as esquadrias abertas"
+                   loading="lazy" decoding="async">
+              <figcaption>O prédio ainda em estrutura: a climatização entra junto da obra civil, não depois dela.</figcaption>
+            </figure>
 
-        <figure class="rail__item rail__item--tall">
-          <img class="rail__img"
-               src="assets/img/obra-banco-condensadoras-420.webp"
-               srcset="assets/img/obra-banco-condensadoras-420.webp 420w, assets/img/obra-banco-condensadoras-840.webp 840w"
-               sizes="(max-width: 900px) 420px, 294px"
-               width="840" height="1120"
-               alt="Duas unidades ainda com a embalagem de fábrica, posicionadas na casa de máquinas, com a tubulação de cobre ao lado"
-               loading="lazy" decoding="async">
-          <figcaption>As unidades chegando à casa de máquinas, antes da montagem.</figcaption>
-        </figure>
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-fatec-2-320.webp"
+                   srcset="assets/img/g-fatec-2-320.webp 320w, assets/img/g-fatec-2-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Corredor interno do prédio com a rede de dutos e a infraestrutura elétrica já montadas no teto"
+                   loading="lazy" decoding="async">
+              <figcaption>Duto, eletrocalha e dreno no mesmo caminho, antes de o forro fechar.</figcaption>
+            </figure>
 
-        <figure class="rail__item rail__item--tall">
-          <img class="rail__img"
-               src="assets/img/obra-banco-casa-maquinas-420.webp"
-               srcset="assets/img/obra-banco-casa-maquinas-420.webp 420w, assets/img/obra-banco-casa-maquinas-840.webp 840w"
-               sizes="(max-width: 900px) 420px, 294px"
-               width="840" height="1120"
-               alt="Casa de máquinas acabada, com a unidade instalada, o filtro ao lado e o piso pintado e demarcado"
-               loading="lazy" decoding="async">
-          <figcaption>A casa de máquinas acabada, com filtro e piso demarcado.</figcaption>
-        </figure>
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-fatec-3-320.webp"
+                   srcset="assets/img/g-fatec-3-320.webp 320w, assets/img/g-fatec-3-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Corredor com a linha frigorígena isolada passando pela parede e o piso protegido por manta"
+                   loading="lazy" decoding="async">
+              <figcaption>Linha frigorígena isolada, com o piso protegido durante a passagem.</figcaption>
+            </figure>
+            </div>
+            <div class="rail__nav case__nav" hidden>
+              <button type="button" class="rail__btn" data-dir="-1"
+                      aria-label="Ver as fotos anteriores da obra Fatec">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+              <button type="button" class="rail__btn rail__btn--next" data-dir="1"
+                      aria-label="Ver as próximas fotos da obra Fatec">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+            </div>
+          </div>
+        </details>
 
-        <figure class="rail__item rail__item--tall">
-          <img class="rail__img"
-               src="assets/img/obra-banco-quadro-420.webp"
-               srcset="assets/img/obra-banco-quadro-420.webp 420w, assets/img/obra-banco-quadro-840.webp 840w"
-               sizes="(max-width: 900px) 420px, 294px"
-               width="840" height="1120"
-               alt="Quadro elétrico energizado na sala acabada, com extintor de incêndio ao lado"
-               loading="lazy" decoding="async">
-          <figcaption>Quadro energizado e sala entregue.</figcaption>
-        </figure>
-        </div>
-      </article>
+        <details class="case" name="obras">
+          <summary class="case__face">
+            <img class="case__cover"
+                 src="assets/img/capa-gassi-320.webp"
+                 srcset="assets/img/capa-gassi-320.webp 320w, assets/img/capa-gassi-640.webp 640w"
+                 sizes="(max-width: 760px) 44vw, (max-width: 1060px) 30vw, 280px"
+                 width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="case__name">Óticas Gassi</span>
+            <span class="case__place">Consultoria e manutenção</span>
+            <span class="case__hint" data-abrir="Ver as 6 fotos" data-fechar="Fechar"></span>
+          </summary>
+          <div class="case__panel">
+            <div class="rail case__rail" tabindex="0" role="group"
+                 aria-label="Fotos da obra: Óticas Gassi">
+            <figure class="rail__item rail__item--h43">
+              <img class="rail__img"
+                   src="assets/img/g-gassi-1-540.webp"
+                   srcset="assets/img/g-gassi-1-540.webp 540w, assets/img/g-gassi-1-1120.webp 1120w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 523px"
+                   width="1120" height="840"
+                   alt="Salão da ótica em dois níveis, com vitrines iluminadas e evaporadoras de teto embutidas no forro"
+                   loading="lazy" decoding="async">
+              <figcaption>A loja em operação, com as evaporadoras embutidas no forro dos dois pavimentos.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-gassi-2-320.webp"
+                   srcset="assets/img/g-gassi-2-320.webp 320w, assets/img/g-gassi-2-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Unidade cassete de teto com o painel aberto e o filtro exposto para limpeza"
+                   loading="lazy" decoding="async">
+              <figcaption>Manutenção preventiva: filtro e serpentina da cassete, com a loja aberta.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-gassi-3-320.webp"
+                   srcset="assets/img/g-gassi-3-320.webp 320w, assets/img/g-gassi-3-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Bloco de bornes da unidade com os cabos de força e de comando ligados e identificados"
+                   loading="lazy" decoding="async">
+              <figcaption>Os bornes revisados e reapertados, cabo por cabo.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-gassi-4-320.webp"
+                   srcset="assets/img/g-gassi-4-320.webp 320w, assets/img/g-gassi-4-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Serpentina de cobre e válvula de serviço da unidade, com a mão enluvada do técnico ao lado"
+                   loading="lazy" decoding="async">
+              <figcaption>Serpentina e válvula de serviço conferidas na mesma visita.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--h43">
+              <img class="rail__img"
+                   src="assets/img/g-gassi-5-540.webp"
+                   srcset="assets/img/g-gassi-5-540.webp 540w, assets/img/g-gassi-5-1120.webp 1120w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 523px"
+                   width="1120" height="840"
+                   alt="Placa eletrônica de controle retirada da unidade, apoiada no piso, com os cabos ainda ligados"
+                   loading="lazy" decoding="async">
+              <figcaption>A placa de controle fora da máquina, para diagnóstico.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--h43">
+              <img class="rail__img"
+                   src="assets/img/g-gassi-6-540.webp"
+                   srcset="assets/img/g-gassi-6-540.webp 540w, assets/img/g-gassi-6-1120.webp 1120w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 523px"
+                   width="1120" height="840"
+                   alt="Mão do técnico segurando componentes novos sobre a embalagem original do fabricante"
+                   loading="lazy" decoding="async">
+              <figcaption>Peça nova, na embalagem do fabricante, antes da troca.</figcaption>
+            </figure>
+            </div>
+            <div class="rail__nav case__nav" hidden>
+              <button type="button" class="rail__btn" data-dir="-1"
+                      aria-label="Ver as fotos anteriores da obra Óticas Gassi">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+              <button type="button" class="rail__btn rail__btn--next" data-dir="1"
+                      aria-label="Ver as próximas fotos da obra Óticas Gassi">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <details class="case" name="obras">
+          <summary class="case__face">
+            <img class="case__cover"
+                 src="assets/img/capa-moema-320.webp"
+                 srcset="assets/img/capa-moema-320.webp 320w, assets/img/capa-moema-640.webp 640w"
+                 sizes="(max-width: 760px) 44vw, (max-width: 1060px) 30vw, 280px"
+                 width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="case__name">Obra em Moema</span>
+            <span class="case__place">São Paulo</span>
+            <span class="case__hint" data-abrir="Ver as 7 fotos" data-fechar="Fechar"></span>
+          </summary>
+          <div class="case__panel">
+            <div class="rail case__rail" tabindex="0" role="group"
+                 aria-label="Fotos da obra: Obra em Moema">
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-moema-1-320.webp"
+                   srcset="assets/img/g-moema-1-320.webp 320w, assets/img/g-moema-1-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Técnico de uniforme Connect-Air agachado na sacada, passando a tubulação de cobre até a condensadora"
+                   loading="lazy" decoding="async">
+              <figcaption>A passagem de cobre até a condensadora, feita pela equipe da Connect-Air.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-moema-2-320.webp"
+                   srcset="assets/img/g-moema-2-320.webp 320w, assets/img/g-moema-2-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Laje com dutos, eletrodutos coloridos e tubulação frigorígena distribuídos antes da instalação do forro"
+                   loading="lazy" decoding="async">
+              <figcaption>Tudo o que o forro vai esconder: duto, dreno, cobre e elétrica, cada um no seu caminho.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-moema-3-320.webp"
+                   srcset="assets/img/g-moema-3-320.webp 320w, assets/img/g-moema-3-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Evaporadora apoiada na sacada e os ramais de cobre e de dreno esticados pelo piso"
+                   loading="lazy" decoding="async">
+              <figcaption>Os ramais esticados e medidos antes de subir para o ponto.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--h43">
+              <img class="rail__img"
+                   src="assets/img/g-moema-4-540.webp"
+                   srcset="assets/img/g-moema-4-540.webp 540w, assets/img/g-moema-4-1120.webp 1120w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 523px"
+                   width="1120" height="840"
+                   alt="Sala em obra com eletrodutos vermelhos e verdes no teto e a unidade de duto já fixada"
+                   loading="lazy" decoding="async">
+              <figcaption>A unidade de duto fixada enquanto a sala ainda está em osso.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--h43">
+              <img class="rail__img"
+                   src="assets/img/g-moema-5-540.webp"
+                   srcset="assets/img/g-moema-5-540.webp 540w, assets/img/g-moema-5-1120.webp 1120w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 523px"
+                   width="1120" height="840"
+                   alt="Detalhe do teto com cabos coloridos, tubulação isolada e uma peça embalada pendurada na estrutura"
+                   loading="lazy" decoding="async">
+              <figcaption>Cada cabo identificado por cor, para quem vier fazer a manutenção depois.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--h43">
+              <img class="rail__img"
+                   src="assets/img/g-moema-6-540.webp"
+                   srcset="assets/img/g-moema-6-540.webp 540w, assets/img/g-moema-6-1120.webp 1120w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 523px"
+                   width="1120" height="840"
+                   alt="Tubos de cobre e linhas de dreno organizados no piso do pavimento, prontos para a instalação"
+                   loading="lazy" decoding="async">
+              <figcaption>O material separado por bitola antes de começar a passagem.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--h43">
+              <img class="rail__img"
+                   src="assets/img/g-moema-7-540.webp"
+                   srcset="assets/img/g-moema-7-540.webp 540w, assets/img/g-moema-7-1120.webp 1120w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 523px"
+                   width="1120" height="840"
+                   alt="Rolos de tubulação isolada e cabos enrolados apoiados no piso junto à janela"
+                   loading="lazy" decoding="async">
+              <figcaption>A tubulação isolada ainda em rolo, separada por pavimento.</figcaption>
+            </figure>
+            </div>
+            <div class="rail__nav case__nav" hidden>
+              <button type="button" class="rail__btn" data-dir="-1"
+                      aria-label="Ver as fotos anteriores da obra Obra em Moema">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+              <button type="button" class="rail__btn rail__btn--next" data-dir="1"
+                      aria-label="Ver as próximas fotos da obra Obra em Moema">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <details class="case" name="obras">
+          <summary class="case__face">
+            <img class="case__cover"
+                 src="assets/img/capa-vmariana-320.webp"
+                 srcset="assets/img/capa-vmariana-320.webp 320w, assets/img/capa-vmariana-640.webp 640w"
+                 sizes="(max-width: 760px) 44vw, (max-width: 1060px) 30vw, 280px"
+                 width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="case__name">Obra em Vila Mariana</span>
+            <span class="case__place">São Paulo</span>
+            <span class="case__hint" data-abrir="Ver as 9 fotos" data-fechar="Fechar"></span>
+          </summary>
+          <div class="case__panel">
+            <div class="rail case__rail" tabindex="0" role="group"
+                 aria-label="Fotos da obra: Obra em Vila Mariana">
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vmariana-1-320.webp"
+                   srcset="assets/img/g-vmariana-1-320.webp 320w, assets/img/g-vmariana-1-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Técnico de uniforme Connect-Air ajustando a unidade de duto no forro do apartamento"
+                   loading="lazy" decoding="async">
+              <figcaption>A unidade de duto sendo encaixada no forro, pela equipe da Connect-Air.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vmariana-2-320.webp"
+                   srcset="assets/img/g-vmariana-2-320.webp 320w, assets/img/g-vmariana-2-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Unidade de duto instalada no forro, com o painel de acesso ainda aberto"
+                   loading="lazy" decoding="async">
+              <figcaption>A mesma unidade no lugar, com o acesso de manutenção previsto no forro.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vmariana-3-320.webp"
+                   srcset="assets/img/g-vmariana-3-320.webp 320w, assets/img/g-vmariana-3-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Condensadora fixada em suporte metálico na área técnica, ainda com a proteção de fábrica no painel"
+                   loading="lazy" decoding="async">
+              <figcaption>Condensadora em suporte metálico, nivelada e com afastamento para a troca de ar.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vmariana-4-320.webp"
+                   srcset="assets/img/g-vmariana-4-320.webp 320w, assets/img/g-vmariana-4-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Lateral da condensadora mostrando a serpentina e a fixação no suporte metálico"
+                   loading="lazy" decoding="async">
+              <figcaption>A serpentina livre dos dois lados: é o que segura a eficiência ao longo do tempo.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vmariana-5-320.webp"
+                   srcset="assets/img/g-vmariana-5-320.webp 320w, assets/img/g-vmariana-5-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Evaporadora de parede ainda embalada, já fixada no ponto, com o dreno e a elétrica prontos"
+                   loading="lazy" decoding="async">
+              <figcaption>A evaporadora fica embalada até o fim do acabamento, para não pegar poeira de obra.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--h43">
+              <img class="rail__img"
+                   src="assets/img/g-vmariana-6-540.webp"
+                   srcset="assets/img/g-vmariana-6-540.webp 540w, assets/img/g-vmariana-6-1120.webp 1120w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 523px"
+                   width="1120" height="840"
+                   alt="Sala ampla do apartamento com iluminação linear no teto e as evaporadoras já instaladas"
+                   loading="lazy" decoding="async">
+              <figcaption>O apartamento quase pronto, com os pontos de climatização integrados ao forro.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vmariana-7-320.webp"
+                   srcset="assets/img/g-vmariana-7-320.webp 320w, assets/img/g-vmariana-7-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Ambiente com duas evaporadoras split instaladas em paredes opostas e as janelas em fita"
+                   loading="lazy" decoding="async">
+              <figcaption>Dois ambientes, duas evaporadoras, uma só condensadora.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vmariana-8-320.webp"
+                   srcset="assets/img/g-vmariana-8-320.webp 320w, assets/img/g-vmariana-8-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Sala em obra com a tubulação de gás aparente e a iluminação linear já instalada"
+                   loading="lazy" decoding="async">
+              <figcaption>A obra civil e a climatização avançando no mesmo ritmo.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vmariana-9-320.webp"
+                   srcset="assets/img/g-vmariana-9-320.webp 320w, assets/img/g-vmariana-9-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Pavimento em obra com rolos de cobre e mangueiras estendidos pelo piso"
+                   loading="lazy" decoding="async">
+              <figcaption>O cobre chega em rolo e é cortado no tamanho de cada ramal.</figcaption>
+            </figure>
+            </div>
+            <div class="rail__nav case__nav" hidden>
+              <button type="button" class="rail__btn" data-dir="-1"
+                      aria-label="Ver as fotos anteriores da obra Obra em Vila Mariana">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+              <button type="button" class="rail__btn rail__btn--next" data-dir="1"
+                      aria-label="Ver as próximas fotos da obra Obra em Vila Mariana">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <details class="case" name="obras">
+          <summary class="case__face">
+            <img class="case__cover"
+                 src="assets/img/capa-vleopoldina-320.webp"
+                 srcset="assets/img/capa-vleopoldina-320.webp 320w, assets/img/capa-vleopoldina-640.webp 640w"
+                 sizes="(max-width: 760px) 44vw, (max-width: 1060px) 30vw, 280px"
+                 width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="case__name">Obra em Vila Leopoldina</span>
+            <span class="case__place">São Paulo</span>
+            <span class="case__hint" data-abrir="Ver as 5 fotos" data-fechar="Fechar"></span>
+          </summary>
+          <div class="case__panel">
+            <div class="rail case__rail" tabindex="0" role="group"
+                 aria-label="Fotos da obra: Obra em Vila Leopoldina">
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vleopoldina-1-320.webp"
+                   srcset="assets/img/g-vleopoldina-1-320.webp 320w, assets/img/g-vleopoldina-1-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Técnico de uniforme Connect-Air instalando a evaporadora no alto da parede do corredor"
+                   loading="lazy" decoding="async">
+              <figcaption>A evaporadora sendo fixada pela equipe da Connect-Air.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vleopoldina-2-320.webp"
+                   srcset="assets/img/g-vleopoldina-2-320.webp 320w, assets/img/g-vleopoldina-2-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Caixa de distribuição aberta, com os ramais de cobre isolados e os cabos de comando identificados"
+                   loading="lazy" decoding="async">
+              <figcaption>A caixa de distribuição aberta: cada ramal identificado antes de fechar.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vleopoldina-3-320.webp"
+                   srcset="assets/img/g-vleopoldina-3-320.webp 320w, assets/img/g-vleopoldina-3-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Interior da unidade com bornes, cabos coloridos e registros de serviço em latão"
+                   loading="lazy" decoding="async">
+              <figcaption>Bornes, comando e registros conferidos antes do start-up.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vleopoldina-4-320.webp"
+                   srcset="assets/img/g-vleopoldina-4-320.webp 320w, assets/img/g-vleopoldina-4-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Evaporadora split instalada na parede sobre a proteção de papelão do fabricante"
+                   loading="lazy" decoding="async">
+              <figcaption>Evaporadora no ponto, com a parede protegida durante o acabamento.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-vleopoldina-5-320.webp"
+                   srcset="assets/img/g-vleopoldina-5-320.webp 320w, assets/img/g-vleopoldina-5-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Condensadora instalada na área de serviço, com a tubulação isolada descendo pela lateral"
+                   loading="lazy" decoding="async">
+              <figcaption>A condensadora na área de serviço, com a tubulação isolada e presa.</figcaption>
+            </figure>
+            </div>
+            <div class="rail__nav case__nav" hidden>
+              <button type="button" class="rail__btn" data-dir="-1"
+                      aria-label="Ver as fotos anteriores da obra Obra em Vila Leopoldina">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+              <button type="button" class="rail__btn rail__btn--next" data-dir="1"
+                      aria-label="Ver as próximas fotos da obra Obra em Vila Leopoldina">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <details class="case" name="obras">
+          <summary class="case__face">
+            <img class="case__cover"
+                 src="assets/img/capa-cgrande-320.webp"
+                 srcset="assets/img/capa-cgrande-320.webp 320w, assets/img/capa-cgrande-640.webp 640w"
+                 sizes="(max-width: 760px) 44vw, (max-width: 1060px) 30vw, 280px"
+                 width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="case__name">Obra em Campo Grande</span>
+            <span class="case__place">São Paulo</span>
+            <span class="case__hint" data-abrir="Ver as 5 fotos" data-fechar="Fechar"></span>
+          </summary>
+          <div class="case__panel">
+            <div class="rail case__rail" tabindex="0" role="group"
+                 aria-label="Fotos da obra: Obra em Campo Grande">
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-cgrande-1-320.webp"
+                   srcset="assets/img/g-cgrande-1-320.webp 320w, assets/img/g-cgrande-1-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Condensadora fixada em mãos francesas na parede externa, ao lado da janela"
+                   loading="lazy" decoding="async">
+              <figcaption>Condensadora em mãos francesas, afastada da parede para não transmitir vibração.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-cgrande-2-320.webp"
+                   srcset="assets/img/g-cgrande-2-320.webp 320w, assets/img/g-cgrande-2-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="A mesma condensadora vista de lado, com a tubulação isolada descendo até o piso"
+                   loading="lazy" decoding="async">
+              <figcaption>A tubulação isolada e fixada até o ponto de entrada.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-cgrande-3-320.webp"
+                   srcset="assets/img/g-cgrande-3-320.webp 320w, assets/img/g-cgrande-3-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Evaporadora split instalada no alto da parede, com o ambiente já pintado"
+                   loading="lazy" decoding="async">
+              <figcaption>A evaporadora entregue, com o ambiente já acabado.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-cgrande-4-320.webp"
+                   srcset="assets/img/g-cgrande-4-320.webp 320w, assets/img/g-cgrande-4-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Evaporadora recém-fixada com a proteção de papelão do fabricante ainda na parede"
+                   loading="lazy" decoding="async">
+              <figcaption>O mesmo ponto durante a instalação, com a parede protegida.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-cgrande-5-320.webp"
+                   srcset="assets/img/g-cgrande-5-320.webp 320w, assets/img/g-cgrande-5-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Área de serviço com ferramentas e tubulação separadas durante a instalação"
+                   loading="lazy" decoding="async">
+              <figcaption>A área de trabalho organizada enquanto a instalação acontece.</figcaption>
+            </figure>
+            </div>
+            <div class="rail__nav case__nav" hidden>
+              <button type="button" class="rail__btn" data-dir="-1"
+                      aria-label="Ver as fotos anteriores da obra Obra em Campo Grande">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+              <button type="button" class="rail__btn rail__btn--next" data-dir="1"
+                      aria-label="Ver as próximas fotos da obra Obra em Campo Grande">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <details class="case" name="obras">
+          <summary class="case__face">
+            <img class="case__cover"
+                 src="assets/img/capa-alphaville-320.webp"
+                 srcset="assets/img/capa-alphaville-320.webp 320w, assets/img/capa-alphaville-640.webp 640w"
+                 sizes="(max-width: 760px) 44vw, (max-width: 1060px) 30vw, 280px"
+                 width="640" height="640" alt="" loading="lazy" decoding="async">
+            <span class="case__name">Obra em Alphaville</span>
+            <span class="case__place">Barueri, São Paulo</span>
+            <span class="case__hint" data-abrir="Ver as 3 fotos" data-fechar="Fechar"></span>
+          </summary>
+          <div class="case__panel">
+            <div class="rail case__rail" tabindex="0" role="group"
+                 aria-label="Fotos da obra: Obra em Alphaville">
+            <figure class="rail__item rail__item--h43">
+              <img class="rail__img"
+                   src="assets/img/g-alphaville-1-540.webp"
+                   srcset="assets/img/g-alphaville-1-540.webp 540w, assets/img/g-alphaville-1-1120.webp 1120w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 523px"
+                   width="1120" height="840"
+                   alt="Técnico da Connect-Air de capacete e cinturão de segurança sobre o telhado, ao lado da estrutura metálica"
+                   loading="lazy" decoding="async">
+              <figcaption>Trabalho em altura com capacete, cinturão e linha de vida, como manda a NR35.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--h43">
+              <img class="rail__img"
+                   src="assets/img/g-alphaville-2-540.webp"
+                   srcset="assets/img/g-alphaville-2-540.webp 540w, assets/img/g-alphaville-2-1120.webp 1120w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 523px"
+                   width="1120" height="840"
+                   alt="Unidade cassete encaixada no forro, ainda sem o painel frontal"
+                   loading="lazy" decoding="async">
+              <figcaption>A cassete encaixada no forro, antes do painel.</figcaption>
+            </figure>
+
+            <figure class="rail__item rail__item--tall">
+              <img class="rail__img"
+                   src="assets/img/g-alphaville-3-320.webp"
+                   srcset="assets/img/g-alphaville-3-320.webp 320w, assets/img/g-alphaville-3-720.webp 720w"
+                   sizes="(max-width: 500px) 80vw, (max-width: 900px) 400px, 294px"
+                   width="720" height="960"
+                   alt="Sala com móveis e piso cobertos por lona durante a instalação, com a evaporadora apoiada ao lado"
+                   loading="lazy" decoding="async">
+              <figcaption>O imóvel inteiro protegido antes de a primeira peça subir.</figcaption>
+            </figure>
+            </div>
+            <div class="rail__nav case__nav" hidden>
+              <button type="button" class="rail__btn" data-dir="-1"
+                      aria-label="Ver as fotos anteriores da obra Obra em Alphaville">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+              <button type="button" class="rail__btn rail__btn--next" data-dir="1"
+                      aria-label="Ver as próximas fotos da obra Obra em Alphaville">
+                <svg aria-hidden="true"><use href="#i-chev"></use></svg>
+              </button>
+            </div>
+          </div>
+        </details>
+      </div>
 
       <div class="work__act" data-rise>
         <a class="btn" id="wa-obras"

@@ -1,14 +1,19 @@
 # 07 · Pedido de fotos — para mandar ao Márcio
 
-> **Atendido em parte — 30/11/2026.** O Márcio entregou, na pasta
-> `Serviços anteriormente realizados`, fotografias de duas obras reais: a JTC
-> Distribuidora (Barra Funda) e uma agência bancária na Av. Pires do Rio. Nove
-> delas foram para a página, em seção própria — **"Obras que já entregamos"** —,
-> incluindo um par antes/depois da mesma fachada e uma foto com técnico de
-> uniforme da Connect-Air. **O que ainda falta** é o que esta lista pede e essas
-> fotos não cobrem: um retrato do próprio Márcio e uma foto de equipe para a
-> seção "A empresa", e uma cena forte o bastante para substituir a abertura
-> gerada por IA. As 16 fotos do perfil do Google também continuam pendentes.
+> **Atendido quase por inteiro — 03/12/2026.** O Márcio mandou mais 61
+> fotografias, de sete obras novas e de um treinamento de fabricante. Com elas,
+> **o retrato dele entrou na seção "A empresa"** — ele de uniforme, capacete e
+> cinturão de segurança sobre a cobertura da obra de Alphaville — e tirou dali a
+> imagem de IA que ocupava o lugar desde 09/11. A página passou a ter **nove
+> obras e 47 fotografias reais**, num índice com visualização sob demanda.
+>
+> **O que ainda falta:** uma **foto de equipe** (duas ou três pessoas de
+> uniforme juntas, não um técnico sozinho de costas), uma cena forte o bastante
+> para substituir a **abertura gerada por IA**, e os **originais das 16 fotos do
+> perfil do Google**.
+>
+> *(Em 30/11/2026 tinham chegado as primeiras 11 fotos, da JTC e da agência
+> bancária, que abriram a seção "Obras que já entregamos".)*
 
 Desde 09/11/2026 a página usa **10 imagens geradas por IA**, entregues pelo
 cliente e declaradas como ilustrativas no rodapé. Elas resolvem a aparência,

@@ -320,14 +320,30 @@ a:not([class]) { text-decoration: underline; text-underline-offset: 0.22em; }
 .about { display: grid; grid-template-columns: repeat(12, 1fr); gap: 48px; align-items: center; }
 .about__figure { grid-column: span 5; margin: 0; }   /* o figure do navegador vem com 40px de cada lado */
 .about__figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.about__figure figcaption {
+  margin-top: 14px; font-size: var(--s1); line-height: 1.55; color: var(--ink-2);
+}
 .about__body { grid-column: 7 / span 6; }
 .about__body h2 { font-size: var(--s4); }
 .about__body p { margin-top: 22px; color: var(--ink-2); }
 .about__body .btn { margin-top: 32px; }
 @media (max-width: 1060px) {
   .about { grid-template-columns: 1fr; gap: 32px; }
-  .about__figure { grid-column: 1; max-width: none; }
-  .about__body { grid-column: 1; }
+  /* empilhado, o texto vem primeiro: com a foto em cima, a legenda dela
+     ("Marcio Dias, responsavel tecnico, em obra") caia logo acima do titulo
+     e passava a ler como rotulo de chapeu, que nao e o que ela e */
+  .about__figure { grid-column: 1; max-width: none; order: 2; }
+  .about__body { grid-column: 1; order: 1; }
+}
+
+/* par de fotos do treinamento de fabricante, junto da frase de atualizacao */
+.creds__shots {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  margin-top: 20px; max-width: 300px;
+}
+.creds__shots img {
+  width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+  display: block; background: var(--paper-2);
 }
 
 /* ===========================================================================
@@ -484,6 +500,9 @@ a:not([class]) { text-decoration: underline; text-underline-offset: 0.22em; }
 .rail__item--wide { width: calc(var(--rail-h) * 3 / 2); }
 .rail__item--tall { width: calc(var(--rail-h) * 3 / 4); }
 .rail__item--band { width: calc(var(--rail-h) * 16 / 9); }
+/* as fotos das obras novas vieram todas de celular, em 4/3 ou 3/4: entram
+   inteiras, sem recorte nenhum, porque a largura do slot segue a proporcao */
+.rail__item--h43  { width: calc(var(--rail-h) * 4 / 3); }
 
 .rail__img {
   display: block; width: 100%; max-width: none;
@@ -509,12 +528,67 @@ a:not([class]) { text-decoration: underline; text-underline-offset: 0.22em; }
 .rail__btn svg { width: 20px; height: 20px; fill: currentColor; transform: rotate(180deg); }
 .rail__btn--next svg { transform: none; }
 
+/* --- O indice das outras obras ------------------------------------------- */
+/* Sao oito obras e 42 fotografias. Empilhar oito tiras faria a secao crescer
+   cinco vezes; jogar tudo num mosaico faria a pagina baixar 42 imagens de
+   quem talvez nem olhe. Entao cada obra e um <details> FECHADO: o navegador
+   nao baixa imagem que esta em display:none, e quem so desce a pagina paga
+   oito capas de 320px. Abrir uma obra revela a mesma tira da JTC, e so
+   entao as fotos dela sao buscadas. Sem JavaScript isso tudo funciona: o
+   <details> e do proprio HTML. */
+.cases {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 34px 24px; margin-top: 104px;
+  /* dense: quando uma obra abre e ocupa a linha inteira, as capas seguintes
+     sobem para os buracos que ela deixou. Sem isso a primeira fileira fica
+     com duas celulas vazias, que leem como erro e nao como espaco. */
+  grid-auto-flow: dense;
+}
+.case { min-width: 0; }
+/* aberta, a obra toma a largura inteira e empurra as outras para baixo */
+.case[open] { grid-column: 1 / -1; }
+
+.case__face { display: grid; cursor: pointer; list-style: none; }
+.case__face::-webkit-details-marker { display: none; }
+.case__cover {
+  width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+  background: var(--paper-2); margin-bottom: 14px;
+  transition: opacity var(--t);
+}
+.case__face:hover .case__cover { opacity: .84; }
+.case__name  { font-size: var(--s2); font-weight: 500; line-height: 1.25; }
+.case__place { font-size: var(--s1); color: var(--ink-soft); margin-top: 2px; }
+.case__hint  { font-size: var(--s1); color: var(--accent); margin-top: 8px; }
+.case__hint::after  { content: attr(data-abrir); }
+.case[open] .case__hint::after { content: attr(data-fechar); }
+
+/* Aberta, a capa sai de cena: quem abriu ja viu a capa, e o cabecalho passa a
+   ser o mesmo da JTC: nome, lugar e, na outra ponta, como fechar. */
+.case[open] .case__cover { display: none; }
+.case[open] .case__face {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 4px 18px; margin-bottom: 26px;
+}
+.case[open] .case__name  { font-size: var(--s3); font-weight: 400; letter-spacing: -0.03em; }
+.case[open] .case__place { font-size: var(--s2); }
+.case[open] .case__hint  { margin: 0 0 0 auto; }
+
+/* as setas da obra aberta ficam SOB a tira: em cima elas se empilhariam com o
+   "Fechar", que ja ocupa a direita do cabecalho */
+.case__nav { justify-content: flex-end; margin-top: 18px; }
+
 .work__act { margin-top: 56px; }
 
 /* Ate 1060px o titulo da obra e curto demais para empurrar as setas ate a
    outra ponta: o cabecalho viraria um vao vazio. Elas voltam a andar junto
    do endereco. */
-@media (max-width: 1060px) { .rail__nav { margin-inline-start: 0; } }
+@media (max-width: 1060px) {
+  .rail__nav { margin-inline-start: 0; }
+  .cases { grid-template-columns: repeat(3, 1fr); gap: 30px 20px; }
+}
+@media (max-width: 760px) {
+  .cases { grid-template-columns: repeat(2, 1fr); gap: 26px 16px; margin-top: 64px; }
+}
 
 /* Em tela estreita a altura fixa transformaria a foto vertical numa
    miniatura de 195px. Abaixo de 900px a tira passa a ter largura fixa e

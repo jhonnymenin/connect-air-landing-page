@@ -181,6 +181,86 @@ desabilitado na ponta e foto cortada à direita avisando que há mais. Os 3 FAIL
 que sobram são os de sempre: a manchete de 11 palavras do Márcio, a redação de
 uma avaliação do Google e a ausência de vídeo, vetada em contrato.
 
+### Mais 61 fotos: o índice de obras (03/12/2026)
+
+O cliente mandou outro lote, maior que o primeiro: **61 fotografias**, de sete
+obras novas e de um treinamento de fabricante. O recado do Tico veio junto com
+elas: *"ele não para de mandar. Vamos ter que pensar em algo pra não ter 1 km
+de página"*, e a carta branca: *"qualquer coisa abre uma página com a galeria
+ou pop-up, confio em você"*.
+
+Não abriu página nova (o contrato é de página única) nem virou pop-up com
+JavaScript. Virou um **índice de capas onde cada obra é um `<details>`
+fechado**.
+
+A aposta toda está numa regra do navegador: **imagem com `loading="lazy"`
+dentro de um elemento em `display:none` não é baixada**. As 42 fotografias do
+índice estão no HTML desde o primeiro byte — são indexáveis, funcionam sem
+JavaScript, e o `<details>` é do próprio HTML —, mas nenhuma sai do servidor
+até alguém abrir a obra. **Medido no navegador: 42 no DOM, 0 baixadas.**
+
+Aberta, a obra ocupa a linha inteira do índice e revela **a mesma tira da JTC**:
+altura única, largura pela proporção da foto. Como todas vieram do mesmo
+celular, em 4/3 ou 3/4, **não há um recorte sequer** nesta leva: a largura do
+slot segue a proporção do arquivo e a foto entra inteira. O `grid-auto-flow:
+dense` faz as capas seguintes subirem para o buraco que a obra aberta deixa,
+senão a primeira fileira ficava com duas células vazias.
+
+#### O que foi medido
+
+| | |
+|---|---|
+| Página rolada de ponta a ponta, **sem abrir obra nenhuma** | **635 KB** |
+| Abrindo **as oito obras** e rolando cada tira até o fim | **891 KB** |
+| Uma obra típica (sete fotos, as cinco visíveis) | 51 KB |
+| Escala máxima de renderização | **1,00** (1440, 768 e 390) |
+| Conjunto no disco | 145 arquivos · 3.249 KB (teto 160 / 4.200) |
+
+O pior caso concebível — alguém que abre as nove obras e arrasta todas as tiras
+até o fim — custa **891 KB**, contra 1,5 MB de teto contratual. No plano free da
+Vercel isso é ruído: a franquia de banda aguentaria mais de cem mil visitas
+desse tipo por mês.
+
+#### Curadoria: 61 chegaram, 41 entraram
+
+- **Duas fotos de planta baixa saíram.** A da obra de Moema trazia o selo da
+  projetista no canto; a de Vila Mariana, as plantas do pavimento pregadas na
+  parede. São as duas únicas imagens do lote que podiam vazar documento de
+  cliente, e visualmente eram foto de papel. Fora.
+- **A melhor foto da Fatec saiu.** Um profissional lendo o projeto sobre o
+  cavalete, de rosto plenamente identificável e sem uniforme que o ligue à
+  Connect-Air. Fica pendente de autorização dele; é a única exclusão que vale a
+  pena reverter.
+- **Dois rostos de terceiros saíram** do lote do treinamento: há outras pessoas
+  nas fotos de showroom, e elas não têm nada a ver com o site.
+- **As 17 fotos do treinamento não entraram como obra**, porque não são obra:
+  são showroom de fabricante. Duas delas, escolhidas por **não** exibirem
+  parede de marca nenhuma, foram para a faixa de credenciamento, com a frase
+  que descreve o que elas são: atualização técnica em Inverter e VRF. A página
+  não sugere parceria com fabricante que não existe.
+- As demais saíram por redundância ou por serem parede branca com um eletroduto.
+
+#### Duas decisões de nome e de prova
+
+1. **Os clientes passaram a ser nomeados, sem unidade nem endereço**, como o
+   Tico pediu em 30/11: *"poderia colocar exemplo: Bradesco (fotos), JTC
+   (fotos) sem colocar unidade ou endereço"*. A agência da Av. Pires do Rio
+   virou **Bradesco**; entraram **Fatec** e **Óticas Gassi**. Os nomes vieram do
+   próprio Márcio, nas legendas que ele mandou. **Fica o registro:** Bradesco,
+   Fatec e Óticas Gassi não estão entre os seis logos com autorização escrita.
+   Se algum deles reclamar, o nome sai em um commit de uma linha.
+2. **A décima imagem de IA saiu da página.** A seção "A empresa" mostrava um
+   retrato sintético desde 09/11. Agora mostra o Márcio de verdade, de uniforme,
+   capacete e cinturão de segurança sobre a cobertura da obra de Alphaville —
+   que por acaso é também a prova visual das NR35 e NR06 citadas logo abaixo,
+   nos credenciamentos. `tecnico-cobertura` saiu do `PLAN`.
+
+#### Os dois WARN do inspetor, de novo
+
+`side-scroll` agora acusa nove tiras em vez de duas, e `empty-middle` acusa a
+seção de obras. São os mesmos dois de 30/11, pela mesma razão: o detector lê
+rolagem horizontal como conteúdo cortado. Continuam assumidos.
+
 ### Enxugada de 06/11/2026
 
 A refatoração de UX tirou a foto que trocava na seção de sistemas e trocou a

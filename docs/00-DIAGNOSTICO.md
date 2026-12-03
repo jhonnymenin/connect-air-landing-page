@@ -333,7 +333,8 @@ Hoje os 9 tópicos estão na página:
 | 8 · Por que escolher | os 7 motivos, literais |
 | 9 · Entre em Contato | campo azul de contato |
 | Avaliações do Google | cartão com link para o perfil |
-| Obras realizadas *(30/11)* | seção *Obras que já entregamos*: duas obras, nove fotografias reais, cada uma numa tira horizontal com snap |
+| Obras realizadas *(03/12)* | seção *Obras que já entregamos*: **nove obras, 47 fotografias reais**. A JTC em destaque, com o par antes/depois; as outras oito num índice de capas, cada uma abrindo a sua própria tira |
+| Retrato do responsável *(03/12)* | a seção *A empresa* passou a mostrar o Márcio em obra, de capacete e cinturão. Saiu de cena a décima imagem de IA |
 
 Mais: 7 botões de WhatsApp com mensagem e `id` próprios (mais um por sistema), barra fixa com marcação
 da seção atual, Schema.org de empresa local, **130 KB acima da dobra** e

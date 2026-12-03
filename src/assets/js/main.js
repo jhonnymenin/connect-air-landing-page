@@ -204,6 +204,11 @@
 
     rail.addEventListener('scroll', pinta, { passive: true });
     window.addEventListener('resize', pinta);
+    /* as tiras das outras obras nascem dentro de um <details> fechado: no
+       carregamento elas não têm largura nenhuma, então o estado das setas só
+       faz sentido depois que a obra é aberta */
+    var caixa = rail.closest('details');
+    if (caixa) caixa.addEventListener('toggle', pinta);
     /* as fotos entram com loading="lazy": a largura da tira muda quando elas
        chegam, então o estado das setas é refeito a cada carregamento */
     rail.querySelectorAll('img').forEach(function (im) {
