@@ -335,6 +335,7 @@ Hoje os 9 tópicos estão na página:
 | Avaliações do Google | cartão com link para o perfil |
 | Obras realizadas *(03/12)* | seção *Obras que já entregamos*: **nove obras, 47 fotografias reais**. A JTC em destaque, com o par antes/depois; as outras oito num índice de capas, cada uma abrindo a sua própria tira |
 | Retrato do responsável *(03/12)* | a seção *A empresa* passou a mostrar o Márcio em obra, de capacete e cinturão. Saiu de cena a décima imagem de IA |
+| Retorno do cliente *(04/12)* | três ajustes pedidos pelo Márcio: saiu o parágrafo sobre o número do registro e os comprovantes (ele não entendeu o que a frase queria dizer); saiu a contagem *8 avaliações*, ficando só a nota e as estrelas, e o botão virou link para o perfil do Google em aba nova; o bairro do endereço passou a **Jardim São Jorge** |
 
 Mais: 7 botões de WhatsApp com mensagem e `id` próprios (mais um por sistema), barra fixa com marcação
 da seção atual, Schema.org de empresa local, **130 KB acima da dobra** e
@@ -342,7 +343,10 @@ da seção atual, Schema.org de empresa local, **130 KB acima da dobra** e
 
 ### 🔴 Dois achados novos do perfil do Google (05/11)
 
-**1. Os endereços não batem.** O contrato diz *Rua Peixoto de Melo Filho, 310,
+**1. Os endereços não batem.** *(Metade resolvida em 04/12/2026: o Tico
+confirmou que o bairro certo é **Jardim São Jorge**, não Jardim Niterói como
+dizia o contrato. A página já usa o corrigido. Continua de pé a divergência com
+o endereço do perfil do Google.)* O contrato diz *Rua Peixoto de Melo Filho, 310,
 Jardim Niterói, 04432-170*. O perfil do Google diz *R. Eriberto Barros
 Cajazeiras, 323, Vila do Castelo, 04438-040*. Bairros diferentes. A página usa o
 do contrato. Precisa ser resolvido antes de publicar: endereço divergente entre

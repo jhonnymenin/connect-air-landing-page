@@ -169,7 +169,7 @@ avaliações do site da YKP. É **referência de formato**, não asset reutiliz�
 | Canal | Valor | Status |
 |---|---|---|
 | WhatsApp / telefone | +55 11 91246-2998 | ✅ |
-| Endereço | Rua Peixoto de Melo Filho, 310, Jardim Niterói, São Paulo/SP, 04432-170 | 🔴 **conflita** — ver § 9.1 |
+| Endereço | Rua Peixoto de Melo Filho, 310, Jardim São Jorge, São Paulo/SP, 04432-170 | ✅ **resolvido em 04/12/2026** — o Tico confirmou o bairro correto: Jardim São Jorge, não Jardim Niterói. Ver § 9.1 |
 | Instagram | `instagram.com/connect.air` | ✅ |
 | E-mail | `connectairarcondicionado@gmail.com` | ⚠️ **a confirmar** — extraído da trilha de auditoria do contrato assinado (e-mail de assinatura do Márcio). Serve, mas precisa de confirmação de que é o e-mail comercial a publicar. |
 | Responsável | Márcio (Marcio Dias Souza) | ✅ |
@@ -179,7 +179,7 @@ avaliações do site da YKP. É **referência de formato**, não asset reutiliz�
 
 | Fonte | Endereço |
 |---|---|
-| Contrato, documento de textos e escopo | Rua Peixoto de Melo Filho, **310** — Jardim Niterói, **04432-170** |
+| Contrato, documento de textos e escopo | Rua Peixoto de Melo Filho, **310** — Jardim Niterói, **04432-170** *(bairro corrigido pelo cliente em 04/12/2026: **Jardim São Jorge**)* |
 | **Perfil do Google** | R. Eriberto Barros Cajazeiras, **323** — Vila do Castelo, **04438-040** |
 
 São endereços distintos, em bairros distintos. A página e a marcação
