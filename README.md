@@ -91,6 +91,27 @@ e continua funcionando mesmo com o JavaScript desligado.
 A publicação final é na Hostinger da Connect-Air, copiando o conteúdo de `src/`.
 Não há etapa de compilação: o que está em `src/` é exatamente o que vai ao ar.
 
+### Publicar na Hostinger
+
+O que sobe é **o conteúdo de `src/`, não a pasta `src/`**: dentro de
+`public_html` têm que ficar `index.html`, `assets/`, `robots.txt`,
+`sitemap.xml` e o `.htaccess` — na raiz, não dentro de uma subpasta.
+
+1. No hPanel, apontar o domínio para a hospedagem e **emitir o certificado
+   SSL gratuito**. Só depois subir o `.htaccess`: ele força HTTPS, e com o
+   certificado ausente o redirecionamento leva a um erro de SSL.
+2. Subir os arquivos por **FTP/SFTP** ou pelo Gerenciador de Arquivos.
+3. Conferir: HTTPS sem aviso, `www` caindo na raiz, e a página abrindo em
+   `connect-air.com.br` sem `/src/` no caminho.
+
+> **Não usar o deploy por Git do hPanel.** Ele publica o repositório inteiro,
+> e aí `docs/` (contrato, diagnóstico), `Connect-Air/` (os originais da marca)
+> e `tools/` ficariam acessíveis pela web. A publicação é só de `src/`.
+
+O [`src/.htaccess`](src/.htaccess) reproduz o que o `vercel.json` faz na
+prévia: cache de um ano para imagem e fonte, HTML sempre revalidado,
+compressão e HTTPS. O `vercel.json` continua valendo só para a prévia.
+
 ### `Connect-Air/` — não modificar
 
 Pasta entregue pelo cliente em 27/10/2026. **Nenhum arquivo dela deve ser

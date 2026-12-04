@@ -1,0 +1,54 @@
+# Connect-Air · configuracao da Hostinger (Apache/LiteSpeed)
+# Equivale ao que o vercel.json faz na previa. O site e estatico: nao ha
+# etapa de compilacao, o conteudo de src/ vai inteiro para public_html.
+
+# ---------------------------------------------------------------- HTTPS
+# A Hostinger emite o certificado gratuito no hPanel. Ligue o certificado
+# ANTES de subir estas linhas, senao o redirecionamento manda o visitante
+# para um HTTPS que ainda nao existe.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # www -> raiz, porque o canonical da pagina e https://connect-air.com.br/
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ------------------------------------------------------------- Cache
+# Imagens e fontes tem o conteudo preso ao nome do arquivo (-320, -720,
+# clash-grotesk-400): se a imagem mudar, o nome muda. Por isso um ano.
+# O HTML nao pode ser cacheado: e por ele que a troca chega ao visitante.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|png|jpe?g|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ------------------------------------------------------- Compressao
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ------------------------------------------------------------- Tipos
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+</IfModule>
+
+# Sem listagem de diretorio.
+Options -Indexes
